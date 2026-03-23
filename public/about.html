@@ -1,0 +1,77 @@
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Website Design </title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"> 
+</head>
+<body>
+    <section class="sub-header">
+        <nav>
+            <a href="index.html"><img src="images/msslogo.png"></a>
+            <div class="nav-links" id="navLinks">  
+                <i class="fa fa-close" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="course.html">COURSE</a></li>
+                    <li><a href="blog.html">BLOG</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>   
+            <h1>ABOUT US</h1>
+    </section>
+    
+    
+<!------- about us content -------->
+    
+<section class="about-us">
+    <div class="row">
+        <div class="about-col">
+            <h1> WORLD'S LARGEST UNIVERSITY</h1>     
+            <p>**
+
+MSS University is committed to excellence in education, innovation, and character development. We provide a supportive learning environment with experienced faculty and modern facilities.
+*"Education is the most powerful weapon which you can use to change the world."*
+*"We shape minds today to build leaders for tomorrow."*
+</p>
+            <a href="i" class="hero-btn red-btn">EXPOLER NOW</a>
+        </div>
+        <div class="about-col">
+            <img src="images/mssabout.png">
+        </div>
+    </div>    
+</section>
+    
+<!-------- footer ---------->
+
+<section class="footer">
+        <h4>About Us</h4>
+        <p>MSS University offers a supportive learning environment with experienced faculty and excellent facilities.<br></p>
+        <div class="icons">
+            <a href="https://www.facebook.com/share/1C48xE6mC7/?mibextid=wwXIfr"><i class="fa fa-facebook"></i></a>
+             <a href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=k6qge66"><i class="fa fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/sabir-mateen-7489b33b3?utm_source=share_via&utm_content=profile&utm_medium=member_android"><i class="fa fa-linkedin"></i></a>
+        </div>
+        <p> <i class="fa fa-heart-o"></i> </p>
+</section>    
+  
+  
+<!----JavaScript for toggle menu---->
+<script>
+    var navLinks = document.getElementById("navLinks");
+
+    function showMenu() {
+        navLinks.style.right = "0";
+    }
+
+    function hideMenu() {
+        navLinks.style.right = "-200px";
+    }
+</script> 
+    
+</body>
+</html>    

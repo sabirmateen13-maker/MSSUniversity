@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - View Submissions</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .submission { border: 1px solid #ddd; margin: 10px 0; padding: 15px; border-radius: 5px; }
+        .contact { border-left: 4px solid #4CAF50; }
+        .blog_comment { border-left: 4px solid #2196F3; }
+        pre { background: #f5f5f5; padding: 10px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Form Submissions</h1>
+    <div id="submissions"></div>
+
+    <script>
+        async function loadSubmissions() {
+            const response = await fetch('/api/submissions');
+            const submissions = await response.json();
+            
+            const container = document.getElementById('submissions');
+            container.innerHTML = submissions.map((sub, index) => `
+                <div class="submission ${sub.formType}">
+                    <h3>Submission #${index + 1} - ${sub.formType === 'contact' ? '📧 Contact Form' : '💬 Blog Comment'}</h3>
+                    <p><strong>Submitted:</strong> ${new Date(sub.submittedAt).toLocaleString()}</p>
+                    <pre>${JSON.stringify(sub, null, 2)}</pre>
+                </div>
+            `).join('');
+        }
+        
+        loadSubmissions();
+        // Auto-refresh every 10 seconds
+        setInterval(loadSubmissions, 10000);
+    </script>
+</body>
+</html>
