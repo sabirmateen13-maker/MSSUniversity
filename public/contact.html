@@ -15,7 +15,14 @@
                 <ul>
                     <li><a href="index.html">HOME</a></li>
                     <li><a href="about.html">ABOUT</a></li>
-                    <li><a href="course.html">COURSE</a></li>
+                    <li class="dropdown">
+                        <a href="course.html">COURSE <i class="fa fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="course.html#ug">UG Courses</a>
+                            <a href="course.html#pg">PG Courses</a>
+                            <a href="course.html#engineering">Engineering</a>
+                        </div>
+                    </li>
                     <li><a href="blog.html">BLOG</a></li>
                     <li><a href="contact.html">CONTACT</a></li>
                 </ul>
@@ -25,104 +32,109 @@
             <h1>Contact Us</h1>
     </section>
     
-    
-<!------- Contact Us ------->
-
-    
-    <section class="location">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d31098.185037170835!2d77.61535597401816!3d13.01827103711992!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sclosed%20colleges!5e0!3m2!1sen!2sin!4v1772363869704!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></iframe>
+<!------- Contact Us Redesign ------->
+    <section class="location modern-layout">
+        <div class="glass-card map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d31098.185037170835!2d77.61535597401816!3d13.01827103711992!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sclosed%20colleges!5e0!3m2!1sen!2sin!4v1772363869704!5m2!1sen!2sin" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
     </section>
-    
-    <section class="contact-us">
-            <div class="row">
-                <div class="contact-col">
-                    <div>
-                        <i class="fa fa-home"></i>
-                        <span>
-                            <h5>pallavi Road, tower Building</h5>
-                            <p>Bangalore, Karnataka </p>
-                        </span>
-                    </div>
-                    <div>
-                        <i class="fa fa-phone"></i>
-                        <span>
-                            <h5>+91 6362780486</h5>
-                            <p>Monday to Saturday 10 Am to 6 Pm</p>
-                        </span>
-                    </div>
-                    <div>
-                        <i class="fa fa-envelope-o"></i>
-                        <span>
-                            <h5>info@mssuniversity.edu.in</h5>
-                            <p>Email us your query</p>
-                        </span>
+
+    <section class="contact-us modern-layout">
+        <div class="row contact-row">
+            <div class="contact-col info-col glass-card">
+                <h3>Get In Touch</h3>
+                <p class="contact-subtitle">We are here to answer any questions you may have about our university.</p>
+                
+                <div class="info-item">
+                    <div class="icon-circle"><i class="fa fa-home"></i></div>
+                    <div class="info-text">
+                        <h5>Pallavi Road, Tower Building</h5>
+                        <p>Bangalore, Karnataka, 560001</p>
                     </div>
                 </div>
-                <div class="contact-col">
-    <form id="contactForm">
-        <input type="text" name="name" placeholder="Enter your name" required>
-        <input type="email" name="email" placeholder="Enter email address" required>
-        <input type="text" name="subject" placeholder="Enter your subject" required>
-        <textarea rows="8" name="message" placeholder="Message" required></textarea>
-        <button type="submit" class="hero-btn red-btn">Send Message</button>
-    </form>
-    <div id="formMessage" style="margin-top: 20px; padding: 10px; border-radius: 5px; display: none;"></div>
-</div>
-
-<script>
-document.getElementById('contactForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    
-    const formData = {
-        name: this.querySelector('[name="name"]').value,
-        email: this.querySelector('[name="email"]').value,
-        subject: this.querySelector('[name="subject"]').value,
-        message: this.querySelector('[name="message"]').value,
-        formType: 'contact'
-    };
-    
-    const messageDiv = document.getElementById('formMessage');
-    
-    try {
-        const response = await fetch('/api/submit', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(formData)
-        });
-        
-        const result = await response.json();
-        
-        if (result.success) {
-            messageDiv.style.backgroundColor = '#d4edda';
-            messageDiv.style.color = '#155724';
-            messageDiv.style.border = '1px solid #c3e6cb';
-            messageDiv.innerHTML = '✓ ' + result.message;
-            messageDiv.style.display = 'block';
-            this.reset(); // Clear the form
-            
-            // Hide message after 5 seconds
-            setTimeout(() => {
-                messageDiv.style.display = 'none';
-            }, 5000);
-        } else {
-            throw new Error(result.message);
-        }
-    } catch (error) {
-        messageDiv.style.backgroundColor = '#f8d7da';
-        messageDiv.style.color = '#721c24';
-        messageDiv.style.border = '1px solid #f5c6cb';
-        messageDiv.innerHTML = '✗ Error: ' + error.message;
-        messageDiv.style.display = 'block';
-        
-        setTimeout(() => {
-            messageDiv.style.display = 'none';
-        }, 5000);
-    }
-});
-</script>
+                
+                <div class="info-item">
+                    <div class="icon-circle"><i class="fa fa-phone"></i></div>
+                    <div class="info-text">
+                        <h5>+91 6362780486</h5>
+                        <p>Mon - Sat (10:00 AM to 6:00 PM)</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="icon-circle"><i class="fa fa-envelope-o"></i></div>
+                    <div class="info-text">
+                        <h5>info@mssuniversity.edu.in</h5>
+                        <p>Email us your query</p>
+                    </div>
+                </div>
             </div>
+
+            <div class="contact-col form-col glass-card">
+                <h3>Send a Message</h3>
+                <form id="contactForm" class="modern-form">
+                    <div class="input-group">
+                        <input type="text" name="name" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" name="email" placeholder="Your Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" name="subject" placeholder="Subject of Query" required>
+                    </div>
+                    <div class="input-group">
+                        <textarea rows="6" name="message" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    <button type="submit" class="hero-btn btn-primary">Send Message <i class="fa fa-paper-plane"></i></button>
+                </form>
+                <div id="formMessage" class="form-message" style="display: none;"></div>
+            </div>
+        </div>
+
+        <script>
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: this.querySelector('[name="name"]').value,
+                email: this.querySelector('[name="email"]').value,
+                subject: this.querySelector('[name="subject"]').value,
+                message: this.querySelector('[name="message"]').value,
+                formType: 'contact'
+            };
+            
+            const messageDiv = document.getElementById('formMessage');
+            
+            try {
+                const response = await fetch('/api/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    messageDiv.style.backgroundColor = '#d4edda';
+                    messageDiv.style.color = '#155724';
+                    messageDiv.style.border = '1px solid #c3e6cb';
+                    messageDiv.innerHTML = '✓ ' + result.message;
+                    messageDiv.style.display = 'block';
+                    this.reset();
+                    setTimeout(() => { messageDiv.style.display = 'none'; }, 5000);
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (error) {
+                messageDiv.style.backgroundColor = '#f8d7da';
+                messageDiv.style.color = '#721c24';
+                messageDiv.style.border = '1px solid #f5c6cb';
+                messageDiv.innerHTML = '✗ Error: ' + error.message;
+                messageDiv.style.display = 'block';
+                setTimeout(() => { messageDiv.style.display = 'none'; }, 5000);
+            }
+        });
+        </script>
     </section>
     
 <!-------- footer ---------->

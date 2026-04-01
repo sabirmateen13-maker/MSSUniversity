@@ -1,6 +1,13 @@
 const express = require('express');
+const session = require('express-session');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
+
+// Utility function to hash passwords
+function hashPassword(password) {
+    return crypto.createHash('sha256').update(password).digest('hex');
+}
 
 const app = express();
 const PORT = 3000;
@@ -10,83 +17,188 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 
-// Create data directory if it doesn't exist
+// Session Middleware
+app.use(session({
+    secret: 'mss-university-secure-key',
+    resave: false,
+    saveUninitialized: false,
+    cookie: { 
+        secure: false, // Set to true if using HTTPS
+        maxAge: 1000 * 60 * 60 * 24 // 1 day
+    }
+}));
+
+// Initialize SQLite database
+const sqlite3 = require('sqlite3').verbose();
 const dataDir = path.join(__dirname, 'data');
 if (!fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir);
 }
 
-// Path to submissions file
-const submissionsFile = path.join(dataDir, 'submissions.json');
-
-// Function to read all submissions
-function readSubmissions() {
-    try {
-        if (fs.existsSync(submissionsFile)) {
-            const data = fs.readFileSync(submissionsFile, 'utf8');
-            return JSON.parse(data);
-        }
-        return [];
-    } catch (error) {
-        console.error('Error reading submissions:', error);
-        return [];
+const dbPath = path.join(dataDir, 'database.sqlite');
+const db = new sqlite3.Database(dbPath, (err) => {
+    if (err) {
+        console.error('Error opening database', err.message);
+    } else {
+        console.log('Connected to the SQLite database.');
+        // Create table supporting all form fields
+        db.run(`CREATE TABLE IF NOT EXISTS submissions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            formType TEXT NOT NULL,
+            name TEXT,
+            email TEXT,
+            phone TEXT,
+            subject TEXT,
+            message TEXT,
+            desired_course TEXT,
+            education TEXT,
+            submittedAt TEXT,
+            ip TEXT
+        )`);
+        
+        // Create users table for authentication
+        db.run(`CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            email TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL,
+            role TEXT NOT NULL DEFAULT 'student',
+            createdAt TEXT
+        )`);
     }
-}
-
-// Function to save submissions
-function saveSubmissions(submissions) {
-    try {
-        fs.writeFileSync(submissionsFile, JSON.stringify(submissions, null, 2));
-        return true;
-    } catch (error) {
-        console.error('Error saving submissions:', error);
-        return false;
-    }
-}
+});
 
 // API endpoint to submit form data
 app.post('/api/submit', (req, res) => {
     const formData = req.body;
+    const submittedAt = new Date().toISOString();
+    const ip = req.ip;
     
-    // Add metadata
-    formData.submittedAt = new Date().toISOString();
-    formData.ip = req.ip;
-    
-    // Read existing submissions
-    const submissions = readSubmissions();
-    
-    // Add new submission
-    submissions.push(formData);
-    
-    // Save back to file
-    const saved = saveSubmissions(submissions);
-    
-    if (saved) {
+    const stmt = db.prepare(`INSERT INTO submissions (
+        formType, name, email, phone, subject, message, desired_course, education, submittedAt, ip
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+
+    stmt.run([
+        formData.formType || 'unknown',
+        formData.name || null,
+        formData.email || null,
+        formData.phone || null,
+        formData.subject || null,
+        formData.message || formData.comment || null, // map blog 'comment' to 'message'
+        formData.desired_course || null,
+        formData.education || null,
+        submittedAt,
+        ip
+    ], function(err) {
+        if (err) {
+            console.error('Error saving submission:', err.message);
+            return res.status(500).json({ 
+                success: false, 
+                message: 'Error saving your information. Please try again.' 
+            });
+        }
         console.log(`New submission received from ${formData.name || 'Anonymous'}`);
         res.json({ 
             success: true, 
             message: 'Your information has been saved successfully!',
-            data: formData
+            data: { id: this.lastID, ...formData }
         });
-    } else {
-        res.status(500).json({ 
-            success: false, 
-            message: 'Error saving your information. Please try again.' 
-        });
-    }
+    });
+    stmt.finalize();
 });
 
 // API endpoint to view all submissions (optional - for admin)
 app.get('/api/submissions', (req, res) => {
-    const submissions = readSubmissions();
-    res.json(submissions);
+    db.all('SELECT * FROM submissions ORDER BY submittedAt DESC', [], (err, rows) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json(rows);
+    });
 });
 
 // API endpoint to view submissions by type
 app.get('/api/submissions/:type', (req, res) => {
-    const submissions = readSubmissions();
-    const filtered = submissions.filter(s => s.formType === req.params.type);
-    res.json(filtered);
+    db.all('SELECT * FROM submissions WHERE formType = ? ORDER BY submittedAt DESC', [req.params.type], (err, rows) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json(rows);
+    });
+});
+
+// --- AUTHENTICATION ENDPOINTS ---
+
+// Register User
+app.post('/api/register', (req, res) => {
+    const { name, email, password, role } = req.body;
+    
+    if (!name || !email || !password) {
+        return res.status(400).json({ success: false, message: 'All fields are required.' });
+    }
+
+    const hashedPassword = hashPassword(password);
+    const createdAt = new Date().toISOString();
+    
+    // Check if user already exists
+    db.get('SELECT id FROM users WHERE email = ?', [email], (err, row) => {
+        if (err) return res.status(500).json({ success: false, message: 'Database error.' });
+        if (row) return res.status(409).json({ success: false, message: 'Email is already registered.' });
+        
+        // Insert new user
+        const stmt = db.prepare('INSERT INTO users (name, email, password, role, createdAt) VALUES (?, ?, ?, ?, ?)');
+        stmt.run([name, email, hashedPassword, role || 'student', createdAt], function(err) {
+            if (err) {
+                console.error('Registration error:', err.message);
+                return res.status(500).json({ success: false, message: 'Registration failed. Please try again later.' });
+            }
+            // Set session data
+            req.session.user = { id: this.lastID, name, email, role: role || 'student' };
+            res.json({ success: true, message: 'Registration successful!', user: req.session.user });
+        });
+        stmt.finalize();
+    });
+});
+
+// Login User
+app.post('/api/login', (req, res) => {
+    const { email, password, role } = req.body;
+
+    if (!email || !password) {
+        return res.status(400).json({ success: false, message: 'Email and password are required.' });
+    }
+
+    const hashedPassword = hashPassword(password);
+
+    db.get('SELECT id, name, email, role FROM users WHERE email = ? AND password = ? AND role = ?', [email, hashedPassword, role], (err, user) => {
+        if (err) return res.status(500).json({ success: false, message: 'Database error.' });
+        
+        if (!user) {
+            return res.status(401).json({ success: false, message: 'Invalid credentials or wrong role selected.' });
+        }
+        
+        // Set session data
+        req.session.user = user;
+        
+        // Success
+        res.json({ success: true, message: 'Login successful!', user });
+    });
+});
+
+// Check Session Data
+app.get('/api/user/session', (req, res) => {
+    if (req.session && req.session.user) {
+        res.json({ success: true, user: req.session.user });
+    } else {
+        res.status(401).json({ success: false, message: 'Not authenticated.' });
+    }
+});
+
+// Logout User
+app.post('/api/logout', (req, res) => {
+    req.session.destroy((err) => {
+        if (err) {
+            return res.status(500).json({ success: false, message: 'Could not log out.' });
+        }
+        res.clearCookie('connect.sid'); // default cookie name for express-session
+        return res.json({ success: true, message: 'Logged out successfully.' });
+    });
 });
 
 // Start the server

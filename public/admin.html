@@ -1,37 +1,667 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Admin - View Submissions</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | MSS University</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
-        body { font-family: Arial; padding: 20px; }
-        .submission { border: 1px solid #ddd; margin: 10px 0; padding: 15px; border-radius: 5px; }
-        .contact { border-left: 4px solid #4CAF50; }
-        .blog_comment { border-left: 4px solid #2196F3; }
-        pre { background: #f5f5f5; padding: 10px; overflow-x: auto; }
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.3);
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            background-image: radial-gradient(circle at top right, rgba(59, 130, 246, 0.15), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.1), transparent 40%);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--accent); }
+
+        .nav-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .nav-link {
+            padding: 1rem;
+            border-radius: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-link.active {
+            color: #fff;
+            background: var(--accent);
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        .nav-link i { font-size: 1.2rem; width: 24px; text-align: center; }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2.5rem 3rem;
+            max-width: calc(100% - 280px);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .header-top h1 {
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--surface-color);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+        }
+
+        .admin-profile img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--surface-color);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 16px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover { transform: translateY(-5px); }
+
+        .stat-info h3 {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-info .value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .icon-blue { background: rgba(59, 130, 246, 0.1); color: var(--accent); }
+        .icon-green { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .icon-yellow { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+        .icon-red { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+
+        /* Data Section */
+        .data-section {
+            background: var(--surface-color);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            display: none; /* toggled via JS */
+        }
+
+        .data-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-header h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Table Styles */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            padding: 0 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            padding: 1.2rem 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-color);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.95rem;
+            vertical-align: middle;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+        /* Status & Badges */
+        .badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .badge.admission { background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.2); }
+        .badge.contact { background: rgba(59, 130, 246, 0.1); color: var(--accent); border: 1px solid rgba(59, 130, 246, 0.2); }
+        .badge.blog_comment { background: rgba(245, 158, 11, 0.1); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.2); }
+
+        .btn-view {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        
+        .btn-view:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh; /* Prevent it from being taller than the screen */
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            flex-shrink: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover { color: var(--danger); }
+
+        .modal-body {
+            padding: 2rem;
+            overflow-y: auto; /* Allow scrolling within the modal body */
+        }
+
+        .detail-group { margin-bottom: 1.2rem; }
+        .detail-label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.4rem;
+        }
+        .detail-value {
+            font-size: 1.05rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+            word-wrap: break-word; /* Ensure long text breaks */
+            white-space: pre-wrap; /* Preserve formatting for messages/education but allow wrap */
+        }
+
+        /* Loader */
+        .loader {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: var(--text-main);
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 1024px) {
+            .sidebar { width: 80px; padding: 1.5rem 1rem; }
+            .sidebar .logo span, .sidebar .nav-link span { display: none; }
+            .sidebar .logo { justify-content: center; }
+            .sidebar .nav-link { justify-content: center; padding: 1rem 0; }
+            .sidebar .nav-link i { font-size: 1.5rem; margin: 0; }
+            .main-content { margin-left: 80px; max-width: calc(100% - 80px); padding: 2rem; }
+        }
     </style>
 </head>
 <body>
-    <h1>Form Submissions</h1>
-    <div id="submissions"></div>
 
-    <script>
-        async function loadSubmissions() {
-            const response = await fetch('/api/submissions');
-            const submissions = await response.json();
-            
-            const container = document.getElementById('submissions');
-            container.innerHTML = submissions.map((sub, index) => `
-                <div class="submission ${sub.formType}">
-                    <h3>Submission #${index + 1} - ${sub.formType === 'contact' ? '📧 Contact Form' : '💬 Blog Comment'}</h3>
-                    <p><strong>Submitted:</strong> ${new Date(sub.submittedAt).toLocaleString()}</p>
-                    <pre>${JSON.stringify(sub, null, 2)}</pre>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa fa-graduation-cap"></i> <span>MSS Admin</span>
+        </div>
+        <nav class="nav-items">
+            <a class="nav-link active" onclick="switchView('dashboard')">
+                <i class="fa fa-pie-chart"></i> <span>Dashboard</span>
+            </a>
+            <a class="nav-link" onclick="switchView('admission')">
+                <i class="fa fa-users"></i> <span>Admissions</span>
+            </a>
+            <a class="nav-link" onclick="switchView('contact')">
+                <i class="fa fa-envelope"></i> <span>Contact Inbox</span>
+            </a>
+            <a class="nav-link" onclick="switchView('blog_comment')">
+                <i class="fa fa-comments"></i> <span>Blog Comments</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-link">
+                <i class="fa fa-globe"></i> <span>View Website</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <header class="header-top">
+            <h1 id="page-title">Dashboard Overview</h1>
+            <div class="admin-profile">
+                <!-- Using an empty/default avatar pattern -->
+                <div style="width:36px; height:36px; border-radius:50%; background:var(--accent); display:flex; align-items:center; justify-content:center; font-weight:bold;">A</div>
+                <span>Administrator</span>
+            </div>
+        </header>
+
+        <!-- Stats Grid (Visible only on Dashboard view) -->
+        <div class="stats-grid" id="stats-panel">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Total Submissions</h3>
+                    <div class="value" id="stat-total"><div class="loader"></div></div>
                 </div>
-            `).join('');
+                <div class="stat-icon icon-blue"><i class="fa fa-inbox"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>New Admissions</h3>
+                    <div class="value" id="stat-admissions"><div class="loader"></div></div>
+                </div>
+                <div class="stat-icon icon-green"><i class="fa fa-graduation-cap"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Contact Queries</h3>
+                    <div class="value" id="stat-contacts"><div class="loader"></div></div>
+                </div>
+                <div class="stat-icon icon-yellow"><i class="fa fa-envelope-o"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>New Comments</h3>
+                    <div class="value" id="stat-comments"><div class="loader"></div></div>
+                </div>
+                <div class="stat-icon icon-red"><i class="fa fa-comment-o"></i></div>
+            </div>
+        </div>
+
+        <!-- Dynamic Data Section for All Tables -->
+        <section class="data-section active" id="table-panel">
+            <div class="section-header">
+                <h2 id="table-title">Recent Activity</h2>
+                <button onclick="fetchData()" class="btn-view" style="background:rgba(255,255,255,0.05);"><i class="fa fa-refresh"></i> Refresh</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Summary</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <tr><td colspan="6" style="text-align:center;"><div class="loader"></div> Loading data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Viewing Details -->
+    <div class="modal-overlay" id="detail-modal" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modal-title">Submission Details</h3>
+                <button class="close-btn" onclick="document.getElementById('detail-modal').style.display = 'none';">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Logic Script -->
+    <script>
+        let allSubmissions = [];
+        let currentView = 'dashboard';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchData();
+        });
+
+        // Fetch Data from Server
+        async function fetchData() {
+            try {
+                // Show loader
+                document.getElementById('table-body').innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 3rem;"><div class="loader"></div><br><br>Loading data...</td></tr>';
+                
+                const response = await fetch('/api/submissions');
+                const data = await response.json();
+                allSubmissions = data;
+
+                updateStats();
+                renderTable();
+            } catch (error) {
+                console.error("Error fetching data:", error);
+                document.getElementById('table-body').innerHTML = `<tr><td colspan="6" style="text-align:center; color: var(--danger);">Error loading data. Make sure server is running. (${error.message})</td></tr>`;
+            }
         }
-        
-        loadSubmissions();
-        // Auto-refresh every 10 seconds
-        setInterval(loadSubmissions, 10000);
+
+        // Update Dashboard Stats
+        function updateStats() {
+            document.getElementById('stat-total').innerText = allSubmissions.length;
+            document.getElementById('stat-admissions').innerText = allSubmissions.filter(s => s.formType === 'admission').length;
+            document.getElementById('stat-contacts').innerText = allSubmissions.filter(s => s.formType === 'contact').length;
+            document.getElementById('stat-comments').innerText = allSubmissions.filter(s => s.formType === 'blog_comment').length;
+        }
+
+        // Switch Tabs
+        function switchView(view) {
+            currentView = view;
+            
+            // Update Active Link State
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            // Hacky selector for simplicity, actual app might use IDs or robust data attributes
+            const indexMap = { 'dashboard': 0, 'admission': 1, 'contact': 2, 'blog_comment': 3 };
+            document.querySelectorAll('.nav-link')[indexMap[view]].classList.add('active');
+
+            // Update Labels & Layout
+            const pageTitle = document.getElementById('page-title');
+            const tableTitle = document.getElementById('table-title');
+            const statsPanel = document.getElementById('stats-panel');
+
+            if (view === 'dashboard') {
+                pageTitle.innerText = 'Dashboard Overview';
+                tableTitle.innerText = 'Recent Activity (All)';
+                statsPanel.style.display = 'grid'; // show stats
+            } else {
+                statsPanel.style.display = 'none'; // hide stats
+                if (view === 'admission') {
+                    pageTitle.innerText = 'Admission Applications';
+                    tableTitle.innerText = 'Student Applications';
+                } else if (view === 'contact') {
+                    pageTitle.innerText = 'Contact Messages';
+                    tableTitle.innerText = 'Website Inquiries';
+                } else if (view === 'blog_comment') {
+                    pageTitle.innerText = 'Blog Comments';
+                    tableTitle.innerText = 'Recent Comments';
+                }
+            }
+
+            // Trigger animation on table
+            const dataSec = document.getElementById('table-panel');
+            dataSec.classList.remove('active');
+            void dataSec.offsetWidth; // trigger reflow
+            dataSec.classList.add('active');
+
+            renderTable();
+        }
+
+        // Render Table based on Current View filter
+        function renderTable() {
+            const tbody = document.getElementById('table-body');
+            let filteredData = allSubmissions;
+
+            if (currentView !== 'dashboard') {
+                filteredData = allSubmissions.filter(s => s.formType === currentView);
+            }
+
+            if (filteredData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 2rem;">No records found.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filteredData.map(sub => {
+                const date = new Date(sub.submittedAt).toLocaleDateString(undefined, {
+                    month: 'short', day: 'numeric', year: 'numeric'
+                });
+                
+                // Helper to format the summary preview
+                let summary = "";
+                if(sub.formType === 'admission') summary = sub.desired_course ? `Course: ${sub.desired_course}` : 'Admission Application';
+                else if(sub.formType === 'contact') summary = sub.subject ? `Subj: ${sub.subject.substring(0,20)}...` : 'Contact Message';
+                else if(sub.formType === 'blog_comment') summary = sub.message ? `Comment: ${sub.message.substring(0,30)}...` : 'Blog Response';
+
+                return `
+                    <tr>
+                        <td style="color:var(--text-muted);">${date}</td>
+                        <td><span class="badge ${sub.formType}">${sub.formType.replace('_', ' ')}</span></td>
+                        <td style="font-weight:500;">${sub.name || 'Anonymous'}</td>
+                        <td style="color:var(--text-muted);">${sub.email || '-'}</td>
+                        <td style="color:var(--text-muted); font-size: 0.85rem;">${summary}</td>
+                        <td><button class="btn-view" onclick='viewDetails(${JSON.stringify(sub).replace(/'/g, "&#39;")})'>View</button></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // View Full Details Modal
+        function viewDetails(sub) {
+            const modal = document.getElementById('detail-modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body-content');
+
+            title.innerHTML = `Details: <span class="badge ${sub.formType}">${sub.formType.replace('_', ' ')}</span>`;
+            
+            const renderField = (label, value) => value ? `
+                <div class="detail-group">
+                    <div class="detail-label">${label}</div>
+                    <div class="detail-value">${value.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</div>
+                </div>
+            ` : '';
+
+            let contentHTML = `
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem;">
+                    ${renderField('Name', sub.name)}
+                    ${renderField('Email', sub.email)}
+                    ${renderField('Phone', sub.phone)}
+                    ${renderField('Date Submitted', new Date(sub.submittedAt).toLocaleString())}
+                </div>
+                <hr style="border:0; border-top:1px solid var(--border-color); margin: 1.5rem 0;">
+            `;
+
+            // Specific fields based on type
+            if (sub.formType === 'admission') {
+                contentHTML += renderField('Target Course Group', sub.desired_course);
+                contentHTML += renderField('Education/Qualifications', sub.education);
+            } else if (sub.formType === 'contact') {
+                contentHTML += renderField('Subject', sub.subject);
+                contentHTML += renderField('Message', sub.message);
+            } else if (sub.formType === 'blog_comment') {
+                contentHTML += renderField('Comment', sub.message);
+            }
+
+            contentHTML += renderField('Metadata (IP)', sub.ip);
+
+            body.innerHTML = contentHTML;
+            modal.style.display = 'flex';
+        }
+
+        // Close Modal via Overlay Click
+        function closeModal(e) {
+            if (e.target.id === 'detail-modal') {
+                e.target.style.display = 'none';
+            }
+        }
     </script>
 </body>
 </html>

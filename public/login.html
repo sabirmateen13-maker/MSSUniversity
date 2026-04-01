@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSS University - Login / Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"> 
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="modern-body auth-body">
+
+    <!-- Hero/Auth Section -->
+    <section class="auth-section premium-hero">
+        <nav class="glass-nav scrolled">
+            <a href="index.html"><img src="images/msslogo.png" alt="MSS Logo"></a>
+            <div class="nav-links" id="navLinks">  
+                <i class="fa fa-close" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li class="dropdown">
+                        <a href="course.html">COURSE <i class="fa fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="course.html#ug">UG Courses</a>
+                            <a href="course.html#pg">PG Courses</a>
+                            <a href="course.html#engineering">Engineering</a>
+                        </div>
+                    </li>
+                    <li><a href="course.html#departments">DEPARTMENTS</a></li>
+                    <li><a href="course.html#apply-now">ADMISSIONS</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+        
+        <div class="auth-container auth-fade-in">
+            <div class="auth-glass glass-card">
+                
+                <!-- Toggle Buttons -->
+                <div class="auth-toggle">
+                    <button id="loginBtn" class="toggle-btn active" onclick="showForm('login')">LOGIN</button>
+                    <button id="registerBtn" class="toggle-btn" onclick="showForm('register')">REGISTER</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form modern-form active-form">
+                    <h3>Welcome Back</h3>
+                    <p class="form-sub">Sign in to your campus account</p>
+                    
+                    <div class="input-group">
+                        <select id="loginRole" class="modern-select" required>
+                            <option value="student">Student Account</option>
+                            <option value="admin">Admin Account</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group animated-field">
+                        <i class="fa fa-envelope form-icon"></i>
+                        <input type="email" id="loginEmail" placeholder="Email Address" required>
+                        <span class="validation-msg"></span>
+                    </div>
+
+                    <div class="input-group animated-field">
+                        <i class="fa fa-lock form-icon"></i>
+                        <input type="password" id="loginPassword" placeholder="Password" required>
+                        <span class="validation-msg"></span>
+                    </div>
+
+                    <button type="submit" class="hero-btn btn-primary full-width">SIGN IN <i class="fa fa-sign-in"></i></button>
+                    <div id="loginMessage" class="form-message" style="display: none;"></div>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form modern-form">
+                    <h3>Create Account</h3>
+                    <p class="form-sub">Join MSS University Portal</p>
+                    
+                    <div class="input-group">
+                        <select id="regRole" class="modern-select" required>
+                            <option value="student">Enroll as Student</option>
+                            <option value="admin">Administrator Staff</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group animated-field">
+                        <i class="fa fa-user form-icon"></i>
+                        <input type="text" id="regName" placeholder="Full Name" required>
+                        <span class="validation-msg"></span>
+                    </div>
+
+                    <div class="input-group animated-field">
+                        <i class="fa fa-envelope form-icon"></i>
+                        <input type="email" id="regEmail" placeholder="Email Address" required>
+                        <span class="validation-msg"></span>
+                    </div>
+
+                    <div class="input-group animated-field">
+                        <i class="fa fa-lock form-icon"></i>
+                        <input type="password" id="regPassword" placeholder="Create Password (min. 6 chars)" required>
+                        <span class="validation-msg"></span>
+                    </div>
+
+                    <button type="submit" class="hero-btn btn-primary full-width solid-glow">REGISTER <i class="fa fa-user-plus"></i></button>
+                    <div id="regMessage" class="form-message" style="display: none;"></div>
+                </form>
+
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        var navLinks = document.getElementById("navLinks");
+        function showMenu() { navLinks.style.right = "0"; }
+        function hideMenu() { navLinks.style.right = "-200px"; }
+
+        // Auth Form Toggle Logic
+        function showForm(formType) {
+            document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(form => {
+                form.classList.remove('active-form');
+                form.reset(); // Clear errors and inputs on switch
+                clearValidation(form);
+            });
+            
+            if(formType === 'login') {
+                document.getElementById('loginBtn').classList.add('active');
+                document.getElementById('loginForm').classList.add('active-form');
+            } else {
+                document.getElementById('registerBtn').classList.add('active');
+                document.getElementById('registerForm').classList.add('active-form');
+            }
+        }
+
+        // Validation Logic
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function setValidationState(input, isValid, message) {
+            const group = input.closest('.animated-field');
+            const msgSpan = group.querySelector('.validation-msg');
+            
+            if (isValid) {
+                group.classList.remove('error');
+                group.classList.add('success');
+                msgSpan.textContent = '';
+            } else {
+                group.classList.remove('success');
+                group.classList.add('error');
+                msgSpan.textContent = message;
+            }
+            return isValid;
+        }
+
+        function clearValidation(form) {
+            form.querySelectorAll('.animated-field').forEach(field => {
+                field.classList.remove('success', 'error');
+                field.querySelector('.validation-msg').textContent = '';
+            });
+            const msgBox = form.querySelector('.form-message');
+            msgBox.style.display = 'none';
+        }
+
+        // Real-time validation listeners
+        document.querySelectorAll('input[type="email"]').forEach(input => {
+            input.addEventListener('input', (e) => {
+                if(e.target.value.length > 0) {
+                    setValidationState(e.target, validateEmail(e.target.value), 'Invalid email format');
+                } else {
+                    e.target.closest('.animated-field').classList.remove('success', 'error');
+                    e.target.closest('.animated-field').querySelector('.validation-msg').textContent = '';
+                }
+            });
+        });
+
+        document.querySelectorAll('input[type="password"]').forEach(input => {
+            input.addEventListener('input', (e) => {
+                if(e.target.value.length > 0) {
+                    setValidationState(e.target, e.target.value.length >= 6, 'Password must be at least 6 characters');
+                } else {
+                    e.target.closest('.animated-field').classList.remove('success', 'error');
+                    e.target.closest('.animated-field').querySelector('.validation-msg').textContent = '';
+                }
+            });
+        });
+
+        // Form Submission Logic
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('loginEmail');
+            const passInput = document.getElementById('loginPassword');
+            const role = document.getElementById('loginRole').value;
+            const messageDiv = document.getElementById('loginMessage');
+            
+            let isEmailValid = setValidationState(emailInput, validateEmail(emailInput.value), 'Invalid email format');
+            let isPassValid = setValidationState(passInput, passInput.value.length >= 6, 'Password must be at least 6 characters');
+
+            if (isEmailValid && isPassValid) {
+                messageDiv.style.display = 'block';
+                messageDiv.style.backgroundColor = '#d4edda';
+                messageDiv.style.color = '#155724';
+                messageDiv.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Authenticating...';
+                
+                try {
+                    const response = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: emailInput.value, password: passInput.value, role: role })
+                    });
+                    const data = await response.json();
+                    
+                    if (response.ok && data.success) {
+                        messageDiv.innerHTML = '<i class="fa fa-check-circle"></i> ' + data.message;
+                        setTimeout(() => { window.location.href = 'dashboard.html'; }, 500);
+                    } else {
+                        messageDiv.style.backgroundColor = '#f8d7da';
+                        messageDiv.style.color = '#721c24';
+                        messageDiv.innerHTML = '<i class="fa fa-exclamation-circle"></i> ' + (data.message || 'Login failed');
+                    }
+                } catch (err) {
+                    messageDiv.style.backgroundColor = '#f8d7da';
+                    messageDiv.style.color = '#721c24';
+                    messageDiv.innerHTML = '<i class="fa fa-exclamation-circle"></i> Connection error.';
+                }
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('regName');
+            const emailInput = document.getElementById('regEmail');
+            const passInput = document.getElementById('regPassword');
+            const role = document.getElementById('regRole').value;
+            const messageDiv = document.getElementById('regMessage');
+            
+            let isNameValid = setValidationState(nameInput, nameInput.value.trim().length > 0, 'Name is required');
+            let isEmailValid = setValidationState(emailInput, validateEmail(emailInput.value), 'Invalid email format');
+            let isPassValid = setValidationState(passInput, passInput.value.length >= 6, 'Password must be at least 6 characters');
+
+            if (isNameValid && isEmailValid && isPassValid) {
+                messageDiv.style.display = 'block';
+                messageDiv.style.backgroundColor = '#d4edda';
+                messageDiv.style.color = '#155724';
+                messageDiv.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Creating account...';
+                
+                try {
+                    const response = await fetch('/api/register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name: nameInput.value, email: emailInput.value, password: passInput.value, role: role })
+                    });
+                    const data = await response.json();
+                    
+                    if (response.ok && data.success) {
+                        messageDiv.innerHTML = '<i class="fa fa-check-circle"></i> ' + data.message;
+                        setTimeout(() => { window.location.href = 'dashboard.html'; }, 500);
+                    } else {
+                        messageDiv.style.backgroundColor = '#f8d7da';
+                        messageDiv.style.color = '#721c24';
+                        messageDiv.innerHTML = '<i class="fa fa-exclamation-circle"></i> ' + (data.message || 'Registration failed');
+                    }
+                } catch (err) {
+                    messageDiv.style.backgroundColor = '#f8d7da';
+                    messageDiv.style.color = '#721c24';
+                    messageDiv.innerHTML = '<i class="fa fa-exclamation-circle"></i> Connection error.';
+                }
+            }
+        });
+    </script>  
+</body>
+</html>

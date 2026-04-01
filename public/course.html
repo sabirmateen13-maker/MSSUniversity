@@ -15,7 +15,14 @@
                 <ul>
                     <li><a href="index.html">HOME</a></li>
                     <li><a href="about.html">ABOUT</a></li>
-                    <li><a href="course.html">COURSE</a></li>
+                    <li class="dropdown">
+                        <a href="course.html">COURSE <i class="fa fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="course.html#ug">UG Courses</a>
+                            <a href="course.html#pg">PG Courses</a>
+                            <a href="course.html#engineering">Engineering</a>
+                        </div>
+                    </li>
                     <li><a href="blog.html">BLOG</a></li>
                     <li><a href="contact.html">CONTACT</a></li>
                 </ul>
@@ -26,46 +33,264 @@
     </section>
     
     
-<!---------- course ----------->
-    
-    <section class="course">
-        <h1>Courses We Offer</h1>
-        <p>* **UG Courses:** Programs that provide basic academic knowledge after higher secondary education.
-* **PG Courses:** Advanced programs for specialization after completing an undergraduate degree.
-* **Engineering Courses:** Technical programs focused on practical skills and innovation.</p>
-        <div class="row">
-            <div class="course-col">
-                <h3>UNDER GRADUATION </h3>
-                <p><p>
-1. **B.A. (Economics)** – Specialization in Economic Analysis and Policy Studies.</p>
-<p>2.**B.Sc. (Computer Science)** – Specialization in Programming and Software Development.</p>
-<p>3. **BCA. (Computer application)** – Specialization in Artificial intelligence.</p>
-<p>4. **B.Sc. (Mathematics)** – Specialization in Applied Mathematics and Statistics.</p>
-<p>5. **BBA. (Arts)** – Specialization in finance marketing </p>
-<p>6. **BCOM (Commerce)** – Specialization in Accounting and Finanace</p>
-</p></p>
+<!---------- Course Redesign ----------->
+    <section class="course modern-layout">
+        <div class="course-header">
+            <h2><i class="fa fa-graduation-cap"></i> Academic Excellence Programs</h2>
+            <p>Explore our extensive range of specialized programs designed to foster practical skills, visionary thinking, and industry leadership. Select the discipline that aligns with your ambition.</p>
+            
+            <!-- Filters & Search System -->
+            <div class="filter-controls" style="margin-top: 30px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; align-items: center;">
+                <input type="text" id="courseSearch" placeholder="Search courses (e.g. AI, Management)..." style="padding: 12px 20px; border-radius: 30px; border: 1px solid #ccc; width: 300px; outline: none;">
+                <button class="filter-btn active" onclick="filterSelection('all')">All Courses</button>
+                <button class="filter-btn" onclick="filterSelection('ug')">Undergraduate</button>
+                <button class="filter-btn" onclick="filterSelection('eng')">Engineering</button>
+                <button class="filter-btn" onclick="filterSelection('pg')">Postgraduate</button>
             </div>
-            <div class="course-col">
-                <h3>ENGINEERING</h3>
-                <p> <p> 1 .Computer Science Engineering (CSE)
-Specialization: Artificial Intelligence & Machine Learning
-<p>2.Mechanical Engineering (ME)Specialization: Robotics & Automation</p>
-<p>3.Civil Engineering (CE)Specialization: Structural Engineering</p>
-<p>4.Electrical Engineering (EE) Specialization: Power Systems Engineering</p>
-<p>5. Electronics & Communication Engineering (ECE) Specialization: VLSI Design</p>
-<p>6.Information Technology (IT) Specialization: Data Science</p></p>
+            
+            <style>
+                .filter-btn { padding: 10px 20px; border: 1px solid #f44336; background: transparent; color: #f44336; border-radius: 30px; cursor: pointer; transition: 0.3s; font-weight: 500; }
+                .filter-btn:hover, .filter-btn.active { background: #f44336; color: #fff; }
+                .filter-item { transition: 0.5s ease; opacity: 1; transform: scale(1); }
+                .filter-item.hide { display: none; opacity: 0; transform: scale(0.8); }
+                
+                /* Table Styles */
+                .course-table-container { margin: 60px auto; width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+                .course-table { width: 100%; border-collapse: collapse; background: #fff; text-align: left; }
+                .course-table th { background: #04091e; color: #fff; padding: 15px; font-weight: 500; }
+                .course-table td { padding: 15px; border-bottom: 1px solid #eee; color: #555; }
+                .course-table tr:hover td { background: #fdfdfd; }
+            </style>
+        </div>
+
+        <div class="row course-grid" id="departments">
+            <!-- Undergrad -->
+            <div class="course-col glass-card course-glass filter-item ug">
+                <div class="course-icon"><i class="fa fa-book"></i></div>
+                <h3>Undergraduate Degrees</h3>
+                <p class="course-desc">Core bachelor's programs providing essential knowledge and fundamental skills.</p>
+                <ul class="modern-list small-list">
+                    <li><strong>B.A. (Economics)</strong> - Policy Studies</li>
+                    <li><strong>B.Sc. (Computer Science)</strong> - Software Dev</li>
+                    <li><strong>BCA (Computer App)</strong> - Artificial Intelligence</li>
+                    <li><strong>B.Sc. (Mathematics)</strong> - Stats & Applied Math</li>
+                    <li><strong>BBA (Management)</strong> - Finance & Marketing</li>
+                    <li><strong>B.Com (Commerce)</strong> - Accounting</li>
+                </ul>
             </div>
-            <div class="course-col">
-                <h3>Post Graduation</h3>
-                <p> <p>1.Master of Technology (M.Tech)Specialization: Artificial Intelligence & Machine Learning</p>
-<p>2.Master of Business Administration (MBA) Specialization: Marketing & Finance</p>
-<p>3.Master of Computer Applications (MCA) Specialization: Cloud Computing</p>
-<p>4.Master of Science (M.Sc) Specialization: Data Analytics </p>
-<p>5.Master of Arts (M.A.) Specialization: English Literature</p>
- <p>6. Master of Commerce (M.Com) Specialization: Accounting & Finance</p></p>
+
+            <!-- Engineering -->
+            <div class="course-col glass-card course-glass filter-item eng">
+                <div class="course-icon"><i class="fa fa-cogs"></i></div>
+                <h3>Engineering (B.Tech)</h3>
+                <p class="course-desc">Technical programs focused on practical skills, systems innovation, and hands-on making.</p>
+                <ul class="modern-list small-list">
+                    <li><strong>Computer Science (CSE)</strong> - AI & ML</li>
+                    <li><strong>Mechanical (ME)</strong> - Robotics & Automation</li>
+                    <li><strong>Civil (CE)</strong> - Structural Engineering</li>
+                    <li><strong>Electrical (EE)</strong> - Power Systems</li>
+                    <li><strong>Electronics (ECE)</strong> - VLSI Design</li>
+                    <li><strong>Info Technology (IT)</strong> - Data Science</li>
+                </ul>
+            </div>
+
+            <!-- Postgrad -->
+            <div class="course-col glass-card course-glass filter-item pg">
+                <div class="course-icon"><i class="fa fa-briefcase"></i></div>
+                <h3>Postgraduate Degrees</h3>
+                <p class="course-desc">Advanced programs for deep specialization after completing your bachelor's degree.</p>
+                <ul class="modern-list small-list">
+                    <li><strong>M.Tech</strong> - AI & Machine Learning</li>
+                    <li><strong>MBA</strong> - Marketing & Corporate Finance</li>
+                    <li><strong>MCA</strong> - Enterprise Cloud Computing</li>
+                    <li><strong>M.Sc</strong> - Data Analytics Sandbox</li>
+                    <li><strong>M.A.</strong> - English Literature Research</li>
+                    <li><strong>M.Com</strong> - Advanced Accounting</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Detailed Curriculum HTML Table -->
+        <div class="course-table-container filter-item all" id="courseTable">
+            <h3 style="margin-bottom: 20px; font-size: 24px; color: #333; text-align: center;">Department Offerings & Schedule</h3>
+            <table class="course-table">
+                <thead>
+                    <tr>
+                        <th>Department</th>
+                        <th>Degree Program</th>
+                        <th>Duration</th>
+                        <th>Focus Area</th>
+                    </tr>
+                </thead>
+                <tbody id="courseTableBody">
+                    <tr class="trow ug"><td>Commerce</td><td>B.Com</td><td>3 Years</td><td>Accounting & Finance</td></tr>
+                    <tr class="trow ug"><td>Computer App.</td><td>BCA</td><td>3 Years</td><td>Artificial Intelligence</td></tr>
+                    <tr class="trow eng"><td>Engineering</td><td>B.Tech (CSE)</td><td>4 Years</td><td>AI & Machine Learning</td></tr>
+                    <tr class="trow eng"><td>Engineering</td><td>B.Tech (ME)</td><td>4 Years</td><td>Robotics & Automation</td></tr>
+                    <tr class="trow pg"><td>Management</td><td>MBA</td><td>2 Years</td><td>Marketing & Corp Finance</td></tr>
+                    <tr class="trow pg"><td>Computer App.</td><td>MCA</td><td>2 Years</td><td>Enterprise Cloud Computing</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <script>
+        // Filtering Logic
+        function filterSelection(c) {
+            let btns = document.getElementsByClassName("filter-btn");
+            for (let i = 0; i < btns.length; i++) {
+                btns[i].classList.remove("active");
+                if (btns[i].getAttribute('onclick').includes(`'${c}'`)) {
+                    btns[i].classList.add("active");
+                }
+            }
+
+            let items = document.getElementsByClassName("filter-item");
+            for (let i = 0; i < items.length; i++) {
+                items[i].classList.remove("hide");
+                if (c !== "all" && !items[i].classList.contains(c)) {
+                    items[i].classList.add("hide");
+                }
+            }
+
+            let rows = document.getElementsByClassName("trow");
+            for (let i = 0; i < rows.length; i++) {
+                rows[i].style.display = "";
+                if (c !== "all" && !rows[i].classList.contains(c)) {
+                    rows[i].style.display = "none";
+                }
+            }
+        }
+
+        // Search Logic
+        document.getElementById('courseSearch').addEventListener('input', function(e) {
+            let term = e.target.value.toLowerCase();
+            
+            // Search inside cards
+            let cards = document.querySelectorAll('.course-col');
+            cards.forEach(card => {
+                let text = card.textContent.toLowerCase();
+                if(text.includes(term)) {
+                    card.classList.remove('hide');
+                } else {
+                    card.classList.add('hide');
+                }
+            });
+
+            // Search inside table rows
+            let rows = document.querySelectorAll('.trow');
+            rows.forEach(row => {
+                let text = row.textContent.toLowerCase();
+                if(text.includes(term)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // Remove active state from filter buttons if typing
+            if(term.length > 0) {
+                let btns = document.getElementsByClassName("filter-btn");
+                for (let i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+            }
+        });
+    </script>
+
+
+    <!---------- Admission Form Section ----------->
+    <section class="admission-cta" id="apply-now">
+        <div class="admission-overlay">
+            <div class="modern-layout admission-content">
+                <div class="admission-text glass-card dark-glass">
+                    <h2>Launch Your Future Today</h2>
+                    <p>Apply for admission to the most prestigious academic programs of 2026. Fill out our express application form and let our admission counselors guide you through the next steps of your extraordinary journey.</p>
+                    <div class="stats-row">
+                        <div>
+                            <h4>15:1</h4>
+                            <p>Student-to-Faculty Ratio</p>
+                        </div>
+                        <div>
+                            <h4>94%</h4>
+                            <p>Employment Rate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admission-form-container glass-card">
+                    <h3>Admission Application</h3>
+                    <p class="form-sub">Start your 2026 academic enrollment</p>
+                    <form id="admissionForm" class="modern-form">
+                        <div class="input-group">
+                            <input type="text" name="name" placeholder="Applicant's Full Name" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" name="email" placeholder="Email Address" required>
+                            <input type="tel" name="phone" placeholder="Phone Number" required style="margin-left:10px;">
+                        </div>
+                        <div class="input-group">
+                            <select name="desired_course" class="modern-select" required>
+                                <option value="" disabled selected>Select Desired Course Group</option>
+                                <option value="undergrad">Undergraduate (B.A, B.Sc, BBA, B.Com)</option>
+                                <option value="engineering">Engineering (B.Tech - CSE, ME, ECE)</option>
+                                <option value="postgrad">Postgraduate (M.Tech, MBA, MCA)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <textarea rows="4" name="education" placeholder="Briefly describe your previous education/qualifications..." required></textarea>
+                        </div>
+                        <button type="submit" class="hero-btn btn-primary">SUBMIT APPLICATION <i class="fa fa-arrow-right"></i></button>
+                    </form>
+                    <div id="admissionMessage" class="form-message" style="display: none;"></div>
+                </div>
             </div>
         </div>
     </section>
+
+    <script>
+    document.getElementById('admissionForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const formData = {
+            name: this.querySelector('[name="name"]').value,
+            email: this.querySelector('[name="email"]').value,
+            phone: this.querySelector('[name="phone"]').value,
+            desired_course: this.querySelector('[name="desired_course"]').value,
+            education: this.querySelector('[name="education"]').value,
+            formType: 'admission'
+        };
+        
+        const messageDiv = document.getElementById('admissionMessage');
+        
+        try {
+            const response = await fetch('/api/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                messageDiv.style.backgroundColor = '#d4edda';
+                messageDiv.style.color = '#155724';
+                messageDiv.style.border = '1px solid #c3e6cb';
+                messageDiv.innerHTML = '✓ ' + result.message + ' We will contact you soon!';
+                messageDiv.style.display = 'block';
+                this.reset();
+                setTimeout(() => { messageDiv.style.display = 'none'; }, 6000);
+            } else {
+                throw new Error(result.message);
+            }
+        } catch (error) {
+            messageDiv.style.backgroundColor = '#f8d7da';
+            messageDiv.style.color = '#721c24';
+            messageDiv.style.border = '1px solid #f5c6cb';
+            messageDiv.innerHTML = '✗ Application Error: ' + error.message;
+            messageDiv.style.display = 'block';
+            setTimeout(() => { messageDiv.style.display = 'none'; }, 6000);
+        }
+    });
+    </script>
     
 <!-------- footer ---------->
 

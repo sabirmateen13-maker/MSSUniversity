@@ -1,219 +1,247 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>University Website Design</title>
-<link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,600,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSS University - Premium Education</title>
+    <!-- Use Outfit for premium feel, Poppins as fallback -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"> 
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <section class="header">
-        
-        <nav>
-            <a href="index.html"><img src="images/msslogo.png"></a>
+<body class="modern-body">
+
+    <!-- Hero Section -->
+    <section class="header premium-hero">
+        <nav class="glass-nav">
+            <a href="index.html"><img src="images/msslogo.png" alt="MSS Logo"></a>
             <div class="nav-links" id="navLinks">  
                 <i class="fa fa-close" onclick="hideMenu()"></i>
                 <ul>
                     <li><a href="index.html">HOME</a></li>
                     <li><a href="about.html">ABOUT</a></li>
-                    <li><a href="course.html">COURSE</a></li>
-                    <li><a href="blog.html">BLOG</a></li>
+                    <li class="dropdown">
+                        <a href="course.html">COURSE <i class="fa fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="course.html#ug">UG Courses</a>
+                            <a href="course.html#pg">PG Courses</a>
+                            <a href="course.html#engineering">Engineering</a>
+                        </div>
+                    </li>
+                    <li><a href="course.html#departments">DEPARTMENTS</a></li>
+                    <li><a href="course.html#apply-now">ADMISSIONS</a></li>
                     <li><a href="contact.html">CONTACT</a></li>
+                    <li><a href="login.html" class="hero-btn" style="padding: 6px 16px; border-radius: 20px; font-size: 12px; margin-left: 10px;">LOGIN</a></li>
                 </ul>
             </div>
             <i class="fa fa-bars" onclick="showMenu()"></i>
         </nav>
         
-        <div class="text-box">
-            <h1>MSS UNIVERSITY</h1>
-            " EMPOWERING MINDS SHAPING FUTURES THROUGH QUALITY EDUCATION "
-            <p>MSS University is a reputed institution committed to providing quality higher education.
-The college offers diverse academic programs with a focus on knowledge and skill development.
-With experienced faculty and modern facilities, 
-MSS University aims to prepare students for successful professional careers and social responsibility.
-<br> 
-            <a href="contact.html" class="hero-btn">Visit Us to Know More</a>
+        <div class="text-box animated-fade-up">
+            <h1 class="gradient-text-light">MSS UNIVERSITY</h1>
+            <p class="hero-quote">" EMPOWERING MINDS SHAPING FUTURES THROUGH QUALITY EDUCATION "</p>
+            <p class="hero-desc">MSS University is a reputed institution committed to providing quality higher education. We prepare students for successful professional careers and social responsibility with experienced faculty and state-of-the-art facilities.</p>
+            <a href="contact.html" class="hero-btn glow-btn">Visit Us to Know More <i class="fa fa-arrow-right"></i></a>
         </div>
     </section>
     
-    
-<!---------- course ----------->
-    
-    <section class="course">
-        <h1>Courses We Offer</h1>
-        <p>* **UG Courses:** Programs that provide basic academic knowledge after higher secondary education.
-* **PG Courses:** Advanced programs for specialization after completing an undergraduate degree.
-* **Engineering Courses:** Technical programs focused on practical skills and innovation.
-</p>
-        <div class="row">
-            <div class="course-col">
-                <h3>UNDER GRADUATION</h3>
-                <p>
-1. **B.A. (Economics)** – Specialization in Economic Analysis and Policy Studies.</p>
-<p>2.**B.Sc. (Computer Science)** – Specialization in Programming and Software Development.</p>
-<p>3. **BCA. (Computer application)** – Specialization in Artificial intelligence.</p>
-<p>4. **B.Sc. (Mathematics)** – Specialization in Applied Mathematics and Statistics.</p>
-<p>5. **BBA. (Arts)** – Specialization in finance marketing </p>
-<p>6. **BCOM (Commerce)** – Specialization in Accounting and Finanace</p>
-</p>
+    <!-- Courses Section -->
+    <section class="course modern-section">
+        <div class="section-title">
+            <h2 class="gradient-text">Courses We Offer</h2>
+            <p>Explore our comprehensive programs tailored for visionary thinking and practical industry leadership.</p>
+        </div>
+        
+        <div class="row modern-row">
+            <div class="course-col modern-card glass-card-light">
+                <div class="card-icon"><i class="fa fa-book"></i></div>
+                <h3>Under Graduation</h3>
+                <ul class="premium-list">
+                    <li><strong>B.A.</strong> – Economic Analysis & Policy</li>
+                    <li><strong>B.Sc.</strong> – Software Development</li>
+                    <li><strong>BCA</strong> – Artificial Intelligence</li>
+                    <li><strong>B.Sc. (Math)</strong> – Applied Math & Stats</li>
+                    <li><strong>BBA</strong> – Finance & Marketing</li>
+                    <li><strong>B.Com</strong> – Accounting & Finance</li>
+                </ul>
             </div>
-            <div class="course-col">
-                <h3>ENGINEERING</h3>
-                <p> 1 .Computer Science Engineering (CSE)
-Specialization: Artificial Intelligence & Machine Learning
-<p>2.Mechanical Engineering (ME)Specialization: Robotics & Automation</p>
-<p>3.Civil Engineering (CE)Specialization: Structural Engineering</p>
-<p>4.Electrical Engineering (EE) Specialization: Power Systems Engineering</p>
-<p>5. Electronics & Communication Engineering (ECE) Specialization: VLSI Design</p>
-<p>6.Information Technology (IT) Specialization: Data Science</p>
+            <div class="course-col modern-card glass-card-light">
+                <div class="card-icon"><i class="fa fa-cogs"></i></div>
+                <h3>Engineering</h3>
+                <ul class="premium-list">
+                    <li><strong>CSE</strong> – AI & Machine Learning</li>
+                    <li><strong>Mechanical</strong> – Robotics & Automation</li>
+                    <li><strong>Civil</strong> – Structural Engineering</li>
+                    <li><strong>Electrical</strong> – Power Systems</li>
+                    <li><strong>ECE</strong> – VLSI Design</li>
+                    <li><strong>IT</strong> – Data Science</li>
+                </ul>
             </div>
-            <div class="course-col">
-                <h3>POST GRADUATION</h3>
-                <p>1.Master of Technology (M.Tech)Specialization: Artificial Intelligence & Machine Learning</p>
-<p>2.Master of Business Administration (MBA) Specialization: Marketing & Finance</p>
-<p>3.Master of Computer Applications (MCA) Specialization: Cloud Computing</p>
-<p>4.Master of Science (M.Sc) Specialization: Data Analytics </p>
-<p>5.Master of Arts (M.A.) Specialization: English Literature</p>
- <p>6. Master of Commerce (M.Com) Specialization: Accounting & Finance</p>
+            <div class="course-col modern-card glass-card-light">
+                <div class="card-icon"><i class="fa fa-graduation-cap"></i></div>
+                <h3>Post Graduation</h3>
+                <ul class="premium-list">
+                    <li><strong>M.Tech</strong> – AI & Machine Learning</li>
+                    <li><strong>MBA</strong> – Marketing & Finance</li>
+                    <li><strong>MCA</strong> – Cloud Computing</li>
+                    <li><strong>M.Sc</strong> – Data Analytics</li>
+                    <li><strong>M.A.</strong> – English Literature</li>
+                    <li><strong>M.Com</strong> – Accounting & Finance</li>
+                </ul>
             </div>
         </div>
     </section>
-<!---------- campus ---------->
-    
-    <section class="campus">
-        <h1>Our Global campus</h1>
-        <p>MSS University operates a network of interconnected campuses that follow a unified academic standard.
-This global presence provides students with diverse learning experiences and international exposure.</p>
-            <div class="row">
-                <div class="campus-col">
-                    <img src="images/msshebbal.png">
-                    <div class="layer">
-                        <h3>HEBBAL</h3>
-                    </div>
+
+    <!-- Campus Section -->
+    <section class="campus modern-section bg-light-mesh">
+        <div class="section-title">
+            <h2 class="gradient-text">Our Global Campus</h2>
+            <p>A network of interconnected campuses providing diverse learning experiences and international exposure.</p>
+        </div>
+        <div class="row modern-row">
+            <div class="campus-col premium-image-card">
+                <img src="images/msshebbal.png" alt="Hebbal Campus">
+                <div class="premium-layer">
+                    <h3>Hebbal</h3>
                 </div>
-                <div class="campus-col">
-                    <img src="images/wash.png">
-                    <div class="layer">
-                        <h3>BHARTIYA CITY</h3>
-                    </div>
-                </div>
-                <div class="campus-col">
-                    <img src="images/mssssss.png">
-                    <div class="layer">
-                        <h3> MG ROAD </h3>
-                    </div>
-                </div>
-                
             </div>
+            <div class="campus-col premium-image-card">
+                <img src="images/wash.png" alt="Bhartiya City Campus">
+                <div class="premium-layer">
+                    <h3>Bhartiya City</h3>
+                </div>
+            </div>
+            <div class="campus-col premium-image-card">
+                <img src="images/mssssss.png" alt="MG Road Campus">
+                <div class="premium-layer">
+                    <h3>MG Road</h3>
+                </div>
+            </div>
+        </div>
     </section>
     
-<!---------- Facilities ---------->
-    
-    <section class="facility">
-        <h1>Our Facilities</h1>
-        <p>MSS University offers modern facilities including well-equipped classrooms, advanced laboratories, a digital library, and high-speed internet access. The campus also provides comfortable hostels, sports complexes, cafeterias, and student support services to ensure a safe and enriching learning environment..</p>
-            <div class="row">
-                <div class="facility-col">
-                    <img src="images/library.png">
+    <!-- Facilities Section -->
+    <section class="facility modern-section">
+        <div class="section-title">
+            <h2 class="gradient-text">Our Elite Facilities</h2>
+            <p>Modern classrooms, advanced laboratories, and vibrant recreation spaces for a holistic learning experience.</p>
+        </div>
+        <div class="row modern-row">
+            <div class="facility-col modern-card hover-lift">
+                <div class="facility-img-wrapper"><img src="images/library.png" alt="Library"></div>
+                <div class="facility-content">
                     <h3>World Class Library</h3>
-                    <p>Our library offers a rich collection of books, digital resources, and research facilities to inspire knowledge and innovation</p>
+                    <p>A rich collection of digital resources and research facilities to inspire knowledge and innovation.</p>
                 </div>
-                <div class="facility-col">
-                    <img src="images/basketball.png">
+            </div>
+            <div class="facility-col modern-card hover-lift">
+                <div class="facility-img-wrapper"><img src="images/basketball.png" alt="Playground"></div>
+                <div class="facility-content">
                     <h3>Largest Play Ground</h3>
-                    <p>Our university features a vast playground designed for multiple sports and recreational activities.
-It promotes physical fitness, teamwork, and a vibrant campus life.</p>
-                </div>
-                <div class="facility-col">
-                    <img src="images/cafeteria.png">
-                    <h3>Tasty and Healthy Food</h3>
-                    <p>Our campus offers hygienic, nutritious, and delicious meals prepared to support a healthy lifestyle.
-A variety of food options ensures energy, taste, and student satisfaction every day.</p>
+                    <p>A vast playground designed for multiple sports, promoting physical fitness and vibrant campus life.</p>
                 </div>
             </div>
+            <div class="facility-col modern-card hover-lift">
+                <div class="facility-img-wrapper"><img src="images/cafeteria.png" alt="Cafeteria"></div>
+                <div class="facility-content">
+                    <h3>Healthy Cafeteria</h3>
+                    <p>Hygienic, nutritious meals prepared to support a healthy lifestyle and satisfy student cravings.</p>
+                </div>
+            </div>
+        </div>
     </section>
     
-    
- <!---------- testimonials ---------->
-    
-    <section class="testimonials">
-        <h1>What Our Student Says</h1>
-        <p>Our students say MSS University offers a supportive learning environment with experienced faculty and excellent facilities.
-They appreciate the practical training, workshops, and career guidance provided.
-Overall, the campus helps students grow academically and personally.
-</p>
-            <div class="row">
-                <div class="testimonial-col">
-                    <img src="images/IMG_20250918_000054_499.webp">
-                    <div> 
-                        <p>The practical training, workshops, and seminars have helped me build confidence and career skills.</p>
-                        <h3>SHOAIB AHMED</h3>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star-o"></i>
-                    </div>
-                </div>
-                <div class="testimonial-col">
-                    <img src="images/IMG_20250917_154635329.jpg.jpeg">
+    <!-- Testimonials Section -->
+    <section class="testimonials modern-section bg-light-mesh">
+        <div class="section-title">
+            <h2 class="gradient-text">What Our Students Say</h2>
+            <p>Discover how MSS University provides a supportive and transformative environment.</p>
+        </div>
+        <div class="row modern-row testimonials-grid">
+            <div class="testimonial-card premium-shadow">
+                <div class="quote-icon"><i class="fa fa-quote-left"></i></div>
+                <p>The practical training, workshops, and seminars have helped me build confidence and career skills.</p>
+                <div class="student-profile">
+                    <img src="images/IMG_20250918_000054_499.webp" alt="Shoaib">
                     <div>
-                        <p>I love the peaceful campus and helpful faculty. MSS University truly focuses on student success.</p>
-                        <h3>SABIR MATEEN </h3>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star-half-o"></i>
+                        <h3>Shoaib Ahmed</h3>
+                        <div class="stars">
+                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-o"></i>
+                        </div>
                     </div>
                 </div>
-                
             </div>
-                <div class="row">
-             <div class="testimonial-col">
-                    <img src="images/mm.jpeg">
+            <div class="testimonial-card premium-shadow">
+                <div class="quote-icon"><i class="fa fa-quote-left"></i></div>
+                <p>I love the peaceful campus and helpful faculty. MSS University truly focuses on student success.</p>
+                <div class="student-profile">
+                    <img src="images/IMG_20250917_154635329.jpg.jpeg" alt="Sabir">
                     <div>
-                        <p>The placement support and guidance from professors have prepared me well for my future career.</p>
-                        <h3>SAMNAN MUSTAFA</h3>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star-half-o"></i>
+                        <h3>Sabir Mateen</h3>
+                        <div class="stars">
+                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o"></i>
+                        </div>
                     </div>
                 </div>
-                
             </div>
-            
-                
-<!------ Call To Action ------>
-
-<section class="cta">
-    
-       <h1>Enroll For Our Various Online Courses<br>Anywhere From The World</h1>
-        <a href="" class="hero-btn">CONTACT US</a>
-    
-</section>    
+            <div class="testimonial-card premium-shadow">
+                <div class="quote-icon"><i class="fa fa-quote-left"></i></div>
+                <p>The placement support and guidance from professors have prepared me well for my future career.</p>
+                <div class="student-profile">
+                    <img src="images/mm.jpeg" alt="Samnan">
+                    <div>
+                        <h3>Samnan Mustafa</h3>
+                        <div class="stars">
+                            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
-    <!-------- footer ---------->
+                
+    <!-- Call To Action -->
+    <section class="cta modern-cta">
+        <div class="cta-content glass-panel-dark">
+            <h1 class="gradient-text-light" style="font-weight: 700;">Enroll For Our Various Online Courses <br>Anywhere From The World</h1>
+            <a href="contact.html" class="hero-btn glow-btn solid-glow">CONTACT US</a>
+        </div>
+    </section>    
 
-<section class="footer">
+    <!-- footer -->
+    <section class="footer modern-footer">
         <h4>About Us</h4>
-        <p>MSS University is committed to providing quality education in a supportive and innovative learning environment. We focus on academic excellence, </br>skill development, and character building to prepare students for a successful future. Our experienced faculty and modern facilities help students </br>achieve their goals with confidence.</p>
-        <div class="icons">
+        <p class="footer-desc">MSS University is committed to providing quality education in a supportive and innovative learning environment. We focus on academic excellence, skill development, and character building to prepare students for a successful future.</p>
+        <div class="icons premium-icons">
             <a href="https://www.facebook.com/share/1C48xE6mC7/?mibextid=wwXIfr"><i class="fa fa-facebook"></i></a>
             <a href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=k6qge66"><i class="fa fa-instagram"></i></a>
             <a href="https://www.linkedin.com/in/sabir-mateen-7489b33b3?utm_source=share_via&utm_content=profile&utm_medium=member_android"><i class="fa fa-linkedin"></i></a>
-            
         </div>
-        <a href="" class="footer-link"><p><i class="fa fa-heart-o"></i></p></a>
-</section>    
+        
+        <div class="project-synopsis">
+            <h5>Project Synopsis</h5>
+            <p><strong>Title:</strong> Modern University Management System</p>
+            <p><strong>Location:</strong> DCA, Presidency College, Kempapura Hebbal, Bangalore-560024.</p>
+        </div>
+
+        <p class="made-with">Made with <i class="fa fa-heart"></i> by MSS</p>
+    </section>    
+    
+    <!-- JavaScript for toggle menu -->
+    <script>
+        var navLinks = document.getElementById("navLinks");
+        function showMenu() { navLinks.style.right = "0"; }
+        function hideMenu() { navLinks.style.right = "-200px"; }
+        
+        // Add scroll listener for glass nav effect
+        window.addEventListener('scroll', function() {
+            var nav = document.querySelector('.glass-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>  
 </body>
 </html>
-
-
-
-
-
-
-
