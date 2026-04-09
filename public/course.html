@@ -8,8 +8,8 @@
 </head>
 <body>
     <section class="sub-header">
-        <nav>
-            <a href="index.html"><img src="images/msslogo.png "></a>
+        <nav class="glass-nav">
+            <a href="index.html"><img src="images/msslogo.png" alt="MSS Logo"></a>
             <div class="nav-links" id="navLinks">  
                 <i class="fa fa-close" onclick="hideMenu()"></i>
                 <ul>
@@ -18,13 +18,17 @@
                     <li class="dropdown">
                         <a href="course.html">COURSE <i class="fa fa-caret-down"></i></a>
                         <div class="dropdown-content">
-                            <a href="course.html#ug">UG Courses</a>
-                            <a href="course.html#pg">PG Courses</a>
-                            <a href="course.html#engineering">Engineering</a>
+                            <a href="ug-courses.html">UG Courses</a>
+                            <a href="pg-courses.html">PG Courses</a>
+                            <a href="engineering-courses.html">Engineering</a>
                         </div>
                     </li>
+                    <li><a href="course.html#departments">DEPARTMENTS</a></li>
+                    <li><a href="course.html#apply-now">ADMISSIONS</a></li>
                     <li><a href="blog.html">BLOG</a></li>
+                    <li><a href="gallery.html">GALLERY</a></li>
                     <li><a href="contact.html">CONTACT</a></li>
+                    <li><a href="login.html" class="hero-btn" style="padding: 6px 16px; border-radius: 20px; font-size: 12px; margin-left: 10px;">LOGIN</a></li>
                 </ul>
             </div>
             <i class="fa fa-bars" onclick="showMenu()"></i>
@@ -247,48 +251,114 @@
     </section>
 
     <script>
-    document.getElementById('admissionForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        const formData = {
-            name: this.querySelector('[name="name"]').value,
-            email: this.querySelector('[name="email"]').value,
-            phone: this.querySelector('[name="phone"]').value,
-            desired_course: this.querySelector('[name="desired_course"]').value,
-            education: this.querySelector('[name="education"]').value,
-            formType: 'admission'
-        };
-        
-        const messageDiv = document.getElementById('admissionMessage');
-        
+    // Progressive Enhancement for Authenticated Users
+    document.addEventListener('DOMContentLoaded', async () => {
         try {
-            const response = await fetch('/api/submit', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData)
-            });
-            
-            const result = await response.json();
-            
-            if (result.success) {
-                messageDiv.style.backgroundColor = '#d4edda';
-                messageDiv.style.color = '#155724';
-                messageDiv.style.border = '1px solid #c3e6cb';
-                messageDiv.innerHTML = '✓ ' + result.message + ' We will contact you soon!';
-                messageDiv.style.display = 'block';
-                this.reset();
-                setTimeout(() => { messageDiv.style.display = 'none'; }, 6000);
-            } else {
-                throw new Error(result.message);
+            const sessRes = await fetch('/api/user/session');
+            const sessData = await sessRes.json();
+            if (sessRes.ok && sessData.success) {
+                // User is authenticated, convert to 1-Click Enrollment Form
+                const formContainer = document.querySelector('.admission-form-container');
+                formContainer.innerHTML = `
+                    <h3>Express Enrollment</h3>
+                    <p class="form-sub">Welcome ${sessData.user.name}, select a course to enroll.</p>
+                    <form id="enrollmentForm" class="modern-form">
+                        <div class="input-group">
+                            <select name="courseName" id="courseNameSelect" class="modern-select" required>
+                                <option value="" disabled selected>Select a Course</option>
+                                <option value="B.Tech (CSE)">B.Tech (CSE) - Computer Science</option>
+                                <option value="B.Tech (ME)">B.Tech (ME) - Mechanical</option>
+                                <option value="B.Com">B.Com - Commerce</option>
+                                <option value="BBA">BBA - Management</option>
+                                <option value="MBA">MBA - Postgraduate Management</option>
+                                <option value="MCA">MCA - Computer Applications</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="hero-btn btn-primary" style="width: 100%;">ENROLL NOW <i class="fa fa-check"></i></button>
+                    </form>
+                    <div id="enrollmentMessage" class="form-message" style="display: none; margin-top: 15px;"></div>
+                `;
+
+                document.getElementById('enrollmentForm').addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const courseName = document.getElementById('courseNameSelect').value;
+                    const messageDiv = document.getElementById('enrollmentMessage');
+
+                    try {
+                        const response = await fetch('/api/enroll', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ courseName })
+                        });
+                        const result = await response.json();
+                        
+                        if (result.success) {
+                            messageDiv.style.backgroundColor = '#d4edda';
+                            messageDiv.style.color = '#155724';
+                            messageDiv.style.border = '1px solid #c3e6cb';
+                            messageDiv.innerHTML = '✓ ' + result.message;
+                            messageDiv.style.display = 'block';
+                            setTimeout(() => { window.location.href = 'dashboard.html'; }, 1500);
+                        } else {
+                            throw new Error(result.message);
+                        }
+                    } catch (error) {
+                        messageDiv.style.backgroundColor = '#f8d7da';
+                        messageDiv.style.color = '#721c24';
+                        messageDiv.style.border = '1px solid #f5c6cb';
+                        messageDiv.innerHTML = '✗ Error: ' + error.message;
+                        messageDiv.style.display = 'block';
+                        setTimeout(() => { messageDiv.style.display = 'none'; }, 4000);
+                    }
+                });
+                return; // Stop standard registration listener binding
             }
-        } catch (error) {
-            messageDiv.style.backgroundColor = '#f8d7da';
-            messageDiv.style.color = '#721c24';
-            messageDiv.style.border = '1px solid #f5c6cb';
-            messageDiv.innerHTML = '✗ Application Error: ' + error.message;
-            messageDiv.style.display = 'block';
-            setTimeout(() => { messageDiv.style.display = 'none'; }, 6000);
-        }
+        } catch (e) { console.error("Session fetch failed", e); }
+        
+        // Standard Admission Form Binding
+        document.getElementById('admissionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: this.querySelector('[name="name"]').value,
+                email: this.querySelector('[name="email"]').value,
+                phone: this.querySelector('[name="phone"]').value,
+                desired_course: this.querySelector('[name="desired_course"]').value,
+                education: this.querySelector('[name="education"]').value,
+                formType: 'admission'
+            };
+            
+            const messageDiv = document.getElementById('admissionMessage');
+            
+            try {
+                const response = await fetch('/api/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    messageDiv.style.backgroundColor = '#d4edda';
+                    messageDiv.style.color = '#155724';
+                    messageDiv.style.border = '1px solid #c3e6cb';
+                    messageDiv.innerHTML = '✓ ' + result.message + ' We will contact you soon!';
+                    messageDiv.style.display = 'block';
+                    this.reset();
+                    setTimeout(() => { messageDiv.style.display = 'none'; }, 6000);
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (error) {
+                messageDiv.style.backgroundColor = '#f8d7da';
+                messageDiv.style.color = '#721c24';
+                messageDiv.style.border = '1px solid #f5c6cb';
+                messageDiv.innerHTML = '✗ Application Error: ' + error.message;
+                messageDiv.style.display = 'block';
+                setTimeout(() => { messageDiv.style.display = 'none'; }, 6000);
+            }
+        });
     });
     </script>
     

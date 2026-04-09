@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Gallery - MSS University</title>
+    <!-- Use Outfit for premium feel, Poppins as fallback -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"> 
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .gallery-header {
+            height: 40vh;
+            width: 100%;
+            background-image: linear-gradient(rgba(4,9,30,0.8),rgba(4,9,30,0.8)),url(images/banner.png);
+            background-position: center;
+            background-size: cover;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+        .gallery-header h1 {
+            padding-top: 100px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff, #f44336);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gallery-container {
+            width: 85%;
+            margin: 60px auto;
+            max-width: 1200px;
+        }
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .filter-btn {
+            padding: 10px 25px;
+            background: #fff;
+            border: 2px solid #eee;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: #f44336;
+            color: #fff;
+            border-color: #f44336;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(244, 67, 54, 0.2);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            cursor: pointer;
+            background: #fff;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 25px;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        .gallery-info h3 {
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            margin-bottom: 5px;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        .gallery-info p {
+            color: #f44336;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transform: translateY(20px);
+            transition: transform 0.3s ease 0.1s;
+        }
+        .gallery-item:hover .gallery-info h3,
+        .gallery-item:hover .gallery-info p {
+            transform: translateY(0);
+        }
+        
+        /* Lightbox styling */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .lightbox.active {
+            display: flex;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #fff;
+            font-size: 40px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .lightbox-close:hover {
+            color: #f44336;
+        }
+        @media(max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            .gallery-header h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body class="modern-body">
+
+    <!-- Header & Navbar -->
+    <section class="gallery-header">
+        <nav class="glass-nav">
+            <a href="index.html"><img src="images/msslogo.png" alt="MSS Logo"></a>
+            <div class="nav-links" id="navLinks">  
+                <i class="fa fa-close" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li class="dropdown">
+                        <a href="course.html">COURSE <i class="fa fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="ug-courses.html">UG Courses</a>
+                            <a href="pg-courses.html">PG Courses</a>
+                            <a href="engineering-courses.html">Engineering</a>
+                        </div>
+                    </li>
+                    <li><a href="course.html#departments">DEPARTMENTS</a></li>
+                    <li><a href="course.html#apply-now">ADMISSIONS</a></li>
+                    <li><a href="blog.html">BLOG</a></li>
+                    <li><a href="gallery.html">GALLERY</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                    <li><a href="login.html" class="hero-btn" style="padding: 6px 16px; border-radius: 20px; font-size: 12px; margin-left: 10px;">LOGIN</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+        
+        <div class="header-content animated-fade-up">
+            <h1>Campus Gallery</h1>
+            <p>Experience the vibrant life and world-class infrastructure at MSS University</p>
+        </div>
+    </section>
+
+    <!-- Gallery Content -->
+    <section class="gallery-container">
+        
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="campus">Campus</button>
+            <button class="filter-btn" data-filter="facilities">Facilities</button>
+            <button class="filter-btn" data-filter="students">Student Life</button>
+        </div>
+        
+        <div class="gallery-grid">
+            <!-- Campus Images -->
+            <div class="gallery-item filter-campus filter-all">
+                <img src="images/msshebbal.png" alt="Hebbal Campus">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>Hebbal Campus</h3>
+                        <p>Campus</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-item filter-campus filter-all">
+                <img src="images/wash.png" alt="Bhartiya City Campus">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>Bhartiya City</h3>
+                        <p>Campus</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-item filter-campus filter-all">
+                <img src="images/mssssss.png" alt="MG Road Campus">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>MG Road Center</h3>
+                        <p>Campus</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Facilities Images -->
+            <div class="gallery-item filter-facilities filter-all">
+                <img src="images/library.png" alt="Central Library">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>Central Library</h3>
+                        <p>Facilities</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-item filter-facilities filter-all">
+                <img src="images/basketball.png" alt="Sports Arena">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>Indoor Sports Arena</h3>
+                        <p>Facilities</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-item filter-facilities filter-all">
+                <img src="images/cafeteria.png" alt="Student Cafeteria">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>Student Cafeteria</h3>
+                        <p>Facilities</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Life Images -->
+            <div class="gallery-item filter-students filter-all">
+                <img src="images/mssabout.png" alt="Graduation Ceremony">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>Graduation Day</h3>
+                        <p>Student Life</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-item filter-students filter-all">
+                <img src="images/msshappy.png" alt="Student Event">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>Annual Tech Fest</h3>
+                        <p>Student Life</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-item filter-students filter-all">
+                <img src="images/certificate.jpg" alt="Awards Recognition">
+                <div class="gallery-overlay">
+                    <div class="gallery-info">
+                        <h3>Awards & Recognition</h3>
+                        <p>Student Life</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img src="" alt="Enlarged gallery image" id="lightboxImg">
+    </div>
+    
+    <!-- Footer -->
+    <section class="footer modern-footer">
+        <h4>About Us</h4>
+        <p class="footer-desc">MSS University is committed to providing quality education in a supportive and innovative learning environment. We focus on academic excellence, skill development, and character building to prepare students for a successful future.</p>
+        <div class="icons premium-icons">
+            <a href="#"><i class="fa fa-facebook"></i></a>
+            <a href="#"><i class="fa fa-instagram"></i></a>
+            <a href="#"><i class="fa fa-linkedin"></i></a>
+        </div>
+        <p class="made-with">Made with <i class="fa fa-heart"></i> by MSS</p>
+    </section>    
+    
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        var navLinks = document.getElementById("navLinks");
+        function showMenu() { navLinks.style.right = "0"; }
+        function hideMenu() { navLinks.style.right = "-200px"; }
+        
+        // Glass Nav Scroll Effect
+        window.addEventListener('scroll', function() {
+            var nav = document.querySelector('.glass-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Gallery Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const filterValue = btn.getAttribute('data-filter');
+                
+                galleryItems.forEach(item => {
+                    if(item.classList.contains('filter-' + filterValue)) {
+                        item.style.display = 'block';
+                        setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 50);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => { item.style.display = 'none'; }, 300);
+                    }
+                });
+            });
+        });
+
+        // Lightbox Functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const closeBtn = document.getElementById('lightboxClose');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const imgSrc = item.querySelector('img').getAttribute('src');
+                lightboxImg.setAttribute('src', imgSrc);
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden'; // prevent scrolling
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto'; // restore scrolling
+        });
+
+        // Close lightbox on outside click
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>  
+</body>
+</html>

@@ -494,7 +494,7 @@ nav .fa{
     color: #fff;
 }
 .sub-header h1{
-    margin-top: 100px;
+    padding-top: 100px;
 }
 .about-us{
     width: 80%;
@@ -1114,28 +1114,44 @@ nav .fa{
     justify-content: center;
 }
 
+.premium-hero .text-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    position: relative;
+    left: 0;
+    top: 0;
+    transform: none;
+}
+
 .animated-fade-up {
     animation: fadeUp 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
     opacity: 0;
 }
 @keyframes fadeUp {
-    from { opacity: 0; transform: translate(-50%, calc(-50% + 30px)); }
-    to { opacity: 1; transform: translate(-50%, -50%); }
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .hero-quote {
     font-size: 1.2rem;
     font-style: italic;
     color: #ffdde1;
-    margin: 15px 0 25px;
+    margin: 15px 0 25px 0;
     letter-spacing: 1px;
+    text-align: center;
+    max-width: 800px;
 }
 .hero-desc {
     font-size: 1.1rem;
     color: #e2e8f0;
-    max-width: 700px;
-    margin: 0 auto 40px;
+    max-width: 800px;
+    margin: 0 0 40px 0;
     line-height: 1.7;
+    text-align: center;
 }
 
 .glow-btn {

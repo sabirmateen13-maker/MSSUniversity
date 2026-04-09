@@ -65,6 +65,25 @@ const db = new sqlite3.Database(dbPath, (err) => {
             role TEXT NOT NULL DEFAULT 'student',
             createdAt TEXT
         )`);
+        
+        // Create enrollments table
+        db.run(`CREATE TABLE IF NOT EXISTS enrollments (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            userId INTEGER NOT NULL,
+            courseName TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'Active',
+            enrolledAt TEXT NOT NULL,
+            FOREIGN KEY(userId) REFERENCES users(id)
+        )`);
+
+        // Create announcements table
+        db.run(`CREATE TABLE IF NOT EXISTS announcements (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            content TEXT NOT NULL,
+            postedBy TEXT NOT NULL DEFAULT 'Admin',
+            postedAt TEXT NOT NULL
+        )`);
     }
 });
 
@@ -107,8 +126,17 @@ app.post('/api/submit', (req, res) => {
     stmt.finalize();
 });
 
+// Middleware to check admin access
+function requireAdmin(req, res, next) {
+    if (req.session && req.session.user && req.session.user.role === 'admin') {
+        next();
+    } else {
+        res.status(403).json({ success: false, message: 'Forbidden. Admin access required.' });
+    }
+}
+
 // API endpoint to view all submissions (optional - for admin)
-app.get('/api/submissions', (req, res) => {
+app.get('/api/submissions', requireAdmin, (req, res) => {
     db.all('SELECT * FROM submissions ORDER BY submittedAt DESC', [], (err, rows) => {
         if (err) return res.status(500).json({ error: err.message });
         res.json(rows);
@@ -116,7 +144,7 @@ app.get('/api/submissions', (req, res) => {
 });
 
 // API endpoint to view submissions by type
-app.get('/api/submissions/:type', (req, res) => {
+app.get('/api/submissions/:type', requireAdmin, (req, res) => {
     db.all('SELECT * FROM submissions WHERE formType = ? ORDER BY submittedAt DESC', [req.params.type], (err, rows) => {
         if (err) return res.status(500).json({ error: err.message });
         res.json(rows);
@@ -198,6 +226,78 @@ app.post('/api/logout', (req, res) => {
         }
         res.clearCookie('connect.sid'); // default cookie name for express-session
         return res.json({ success: true, message: 'Logged out successfully.' });
+    });
+});
+
+// --- ENROLLMENTS ENDPOINTS ---
+
+function requireAuth(req, res, next) {
+    if (req.session && req.session.user) next();
+    else res.status(401).json({ success: false, message: 'Not authenticated.' });
+}
+
+// Enroll in a Course
+app.post('/api/enroll', requireAuth, (req, res) => {
+    const { courseName } = req.body;
+    if (!courseName) return res.status(400).json({ success: false, message: 'Course name is required.' });
+
+    const userId = req.session.user.id;
+    const enrolledAt = new Date().toISOString();
+
+    // Check if already enrolled
+    db.get('SELECT id FROM enrollments WHERE userId = ? AND courseName = ?', [userId, courseName], (err, row) => {
+        if (err) return res.status(500).json({ success: false, message: 'Database error.' });
+        if (row) return res.status(409).json({ success: false, message: 'You are already enrolled in this course.' });
+
+        const stmt = db.prepare('INSERT INTO enrollments (userId, courseName, enrolledAt) VALUES (?, ?, ?)');
+        stmt.run([userId, courseName, enrolledAt], function(err) {
+            if (err) return res.status(500).json({ success: false, message: 'Enrollment failed.' });
+            res.json({ success: true, message: 'Successfully enrolled!', enrollmentInfo: { id: this.lastID, courseName } });
+        });
+        stmt.finalize();
+    });
+});
+
+// Get User Enrollments
+app.get('/api/user/enrollments', requireAuth, (req, res) => {
+    db.all('SELECT * FROM enrollments WHERE userId = ? ORDER BY enrolledAt DESC', [req.session.user.id], (err, rows) => {
+        if (err) return res.status(500).json({ success: false, message: 'Database error.' });
+        res.json({ success: true, enrollments: rows });
+    });
+});
+
+// --- ANNOUNCEMENT ENDPOINTS ---
+
+// Get all announcements
+app.get('/api/announcements', (req, res) => {
+    db.all('SELECT * FROM announcements ORDER BY postedAt DESC', [], (err, rows) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json({ success: true, announcements: rows });
+    });
+});
+
+// Post new announcement (Admin only)
+app.post('/api/announcements', requireAdmin, (req, res) => {
+    const { title, content } = req.body;
+    if (!title || !content) return res.status(400).json({ success: false, message: 'Title and content are required.' });
+
+    const postedBy = req.session.user.name;
+    const postedAt = new Date().toISOString();
+
+    const stmt = db.prepare('INSERT INTO announcements (title, content, postedBy, postedAt) VALUES (?, ?, ?, ?)');
+    stmt.run([title, content, postedBy, postedAt], function(err) {
+        if (err) return res.status(500).json({ success: false, message: 'Database error.' });
+        res.json({ success: true, message: 'Announcement posted!', announcement: { id: this.lastID, title, content, postedBy, postedAt } });
+    });
+    stmt.finalize();
+});
+
+// Delete announcement (Admin only)
+app.delete('/api/announcements/:id', requireAdmin, (req, res) => {
+    const { id } = req.params;
+    db.run('DELETE FROM announcements WHERE id = ?', [id], function(err) {
+        if (err) return res.status(500).json({ success: false, message: 'Database error.' });
+        res.json({ success: true, message: 'Announcement deleted.' });
     });
 });
 

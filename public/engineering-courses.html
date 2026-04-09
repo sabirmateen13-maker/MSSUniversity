@@ -1,0 +1,304 @@
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Website Design </title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"> 
+</head>
+<body>
+    <section class="sub-header">
+        <nav class="glass-nav">
+            <a href="index.html"><img src="images/msslogo.png" alt="MSS Logo"></a>
+            <div class="nav-links" id="navLinks">  
+                <i class="fa fa-close" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li class="dropdown">
+                        <a href="course.html">COURSE <i class="fa fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="ug-courses.html">UG Courses</a>
+                            <a href="pg-courses.html">PG Courses</a>
+                            <a href="engineering-courses.html">Engineering</a>
+                        </div>
+                    </li>
+                    <li><a href="course.html#departments">DEPARTMENTS</a></li>
+                    <li><a href="course.html#apply-now">ADMISSIONS</a></li>
+                    <li><a href="blog.html">BLOG</a></li>
+                    <li><a href="gallery.html">GALLERY</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                    <li><a href="login.html" class="hero-btn" style="padding: 6px 16px; border-radius: 20px; font-size: 12px; margin-left: 10px;">LOGIN</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+            <h1>School of Engineering</h1>
+    </section>
+    
+    
+<!---------- Course Redesign ----------->
+    <section class="course modern-layout">
+        <div class="course-header">
+            <h2><i class="fa fa-graduation-cap"></i> Engineering Programs (B.Tech)</h2>
+            <p>Explore our extensive range of specialized programs designed to foster practical skills, visionary thinking, and industry leadership. Select the discipline that aligns with your ambition.</p>
+            
+            <!-- Filters & Search System -->
+            
+            
+            <style>
+                .filter-btn { padding: 10px 20px; border: 1px solid #f44336; background: transparent; color: #f44336; border-radius: 30px; cursor: pointer; transition: 0.3s; font-weight: 500; }
+                .filter-btn:hover, .filter-btn.active { background: #f44336; color: #fff; }
+                .filter-item { transition: 0.5s ease; opacity: 1; transform: scale(1); }
+                .filter-item.hide { display: none; opacity: 0; transform: scale(0.8); }
+                
+                /* Table Styles */
+                .course-table-container { margin: 60px auto; width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+                .course-table { width: 100%; border-collapse: collapse; background: #fff; text-align: left; }
+                .course-table th { background: #04091e; color: #fff; padding: 15px; font-weight: 500; }
+                .course-table td { padding: 15px; border-bottom: 1px solid #eee; color: #555; }
+                .course-table tr:hover td { background: #fdfdfd; }
+            </style>
+        </div>
+
+        <div class="row course-grid" id="departments">
+            <!-- Undergrad -->
+            
+
+            <!-- Engineering -->
+            <div class="course-col glass-card course-glass filter-item eng">
+                <div class="course-icon"><i class="fa fa-cogs"></i></div>
+                <h3>Engineering (B.Tech)</h3>
+                <p class="course-desc">Technical programs focused on practical skills, systems innovation, and hands-on making.</p>
+                <ul class="modern-list small-list">
+                    <li><strong>Computer Science (CSE)</strong> - AI & ML</li>
+                    <li><strong>Mechanical (ME)</strong> - Robotics & Automation</li>
+                    <li><strong>Civil (CE)</strong> - Structural Engineering</li>
+                    <li><strong>Electrical (EE)</strong> - Power Systems</li>
+                    <li><strong>Electronics (ECE)</strong> - VLSI Design</li>
+                    <li><strong>Info Technology (IT)</strong> - Data Science</li>
+                </ul>
+            </div>
+
+            <!-- Postgrad -->
+            
+        </div>
+
+        <!-- Detailed Curriculum HTML Table -->
+        <div class="course-table-container filter-item all" id="courseTable">
+            <h3 style="margin-bottom: 20px; font-size: 24px; color: #333; text-align: center;">Department Offerings & Schedule</h3>
+            <table class="course-table">
+                <thead>
+                    <tr>
+                        <th>Department</th>
+                        <th>Degree Program</th>
+                        <th>Duration</th>
+                        <th>Focus Area</th>
+                    </tr>
+                </thead>
+                <tbody id="courseTableBody">
+                    
+                    
+                    <tr class="trow eng"><td>Engineering</td><td>B.Tech (CSE)</td><td>4 Years</td><td>AI & Machine Learning</td></tr>
+                    <tr class="trow eng"><td>Engineering</td><td>B.Tech (ME)</td><td>4 Years</td><td>Robotics & Automation</td></tr>
+                    
+                    
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+
+
+    <!---------- Admission Form Section ----------->
+    <section class="admission-cta" id="apply-now">
+        <div class="admission-overlay">
+            <div class="modern-layout admission-content">
+                <div class="admission-text glass-card dark-glass">
+                    <h2>Launch Your Future Today</h2>
+                    <p>Apply for admission to the most prestigious academic programs of 2026. Fill out our express application form and let our admission counselors guide you through the next steps of your extraordinary journey.</p>
+                    <div class="stats-row">
+                        <div>
+                            <h4>15:1</h4>
+                            <p>Student-to-Faculty Ratio</p>
+                        </div>
+                        <div>
+                            <h4>94%</h4>
+                            <p>Employment Rate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admission-form-container glass-card">
+                    <h3>Admission Application</h3>
+                    <p class="form-sub">Start your 2026 academic enrollment</p>
+                    <form id="admissionForm" class="modern-form">
+                        <div class="input-group">
+                            <input type="text" name="name" placeholder="Applicant's Full Name" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" name="email" placeholder="Email Address" required>
+                            <input type="tel" name="phone" placeholder="Phone Number" required style="margin-left:10px;">
+                        </div>
+                        <div class="input-group">
+                            <select name="desired_course" class="modern-select" required>
+                                <option value="" disabled selected>Select Desired Course Group</option>
+                                <option value="undergrad">Undergraduate (B.A, B.Sc, BBA, B.Com)</option>
+                                <option value="engineering">Engineering (B.Tech - CSE, ME, ECE)</option>
+                                <option value="postgrad">Postgraduate (M.Tech, MBA, MCA)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <textarea rows="4" name="education" placeholder="Briefly describe your previous education/qualifications..." required></textarea>
+                        </div>
+                        <button type="submit" class="hero-btn btn-primary">SUBMIT APPLICATION <i class="fa fa-arrow-right"></i></button>
+                    </form>
+                    <div id="admissionMessage" class="form-message" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    // Progressive Enhancement for Authenticated Users
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const sessRes = await fetch('/api/user/session');
+            const sessData = await sessRes.json();
+            if (sessRes.ok && sessData.success) {
+                // User is authenticated, convert to 1-Click Enrollment Form
+                const formContainer = document.querySelector('.admission-form-container');
+                formContainer.innerHTML = `
+                    <h3>Express Enrollment</h3>
+                    <p class="form-sub">Welcome ${sessData.user.name}, select a course to enroll.</p>
+                    <form id="enrollmentForm" class="modern-form">
+                        <div class="input-group">
+                            <select name="courseName" id="courseNameSelect" class="modern-select" required>
+                                <option value="" disabled selected>Select a Course</option>
+                                <option value="B.Tech (CSE)">B.Tech (CSE) - Computer Science</option>
+                                <option value="B.Tech (ME)">B.Tech (ME) - Mechanical</option>
+                                <option value="B.Com">B.Com - Commerce</option>
+                                <option value="BBA">BBA - Management</option>
+                                <option value="MBA">MBA - Postgraduate Management</option>
+                                <option value="MCA">MCA - Computer Applications</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="hero-btn btn-primary" style="width: 100%;">ENROLL NOW <i class="fa fa-check"></i></button>
+                    </form>
+                    <div id="enrollmentMessage" class="form-message" style="display: none; margin-top: 15px;"></div>
+                `;
+
+                document.getElementById('enrollmentForm').addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const courseName = document.getElementById('courseNameSelect').value;
+                    const messageDiv = document.getElementById('enrollmentMessage');
+
+                    try {
+                        const response = await fetch('/api/enroll', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ courseName })
+                        });
+                        const result = await response.json();
+                        
+                        if (result.success) {
+                            messageDiv.style.backgroundColor = '#d4edda';
+                            messageDiv.style.color = '#155724';
+                            messageDiv.style.border = '1px solid #c3e6cb';
+                            messageDiv.innerHTML = '✓ ' + result.message;
+                            messageDiv.style.display = 'block';
+                            setTimeout(() => { window.location.href = 'dashboard.html'; }, 1500);
+                        } else {
+                            throw new Error(result.message);
+                        }
+                    } catch (error) {
+                        messageDiv.style.backgroundColor = '#f8d7da';
+                        messageDiv.style.color = '#721c24';
+                        messageDiv.style.border = '1px solid #f5c6cb';
+                        messageDiv.innerHTML = '✗ Error: ' + error.message;
+                        messageDiv.style.display = 'block';
+                        setTimeout(() => { messageDiv.style.display = 'none'; }, 4000);
+                    }
+                });
+                return; // Stop standard registration listener binding
+            }
+        } catch (e) { console.error("Session fetch failed", e); }
+        
+        // Standard Admission Form Binding
+        document.getElementById('admissionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: this.querySelector('[name="name"]').value,
+                email: this.querySelector('[name="email"]').value,
+                phone: this.querySelector('[name="phone"]').value,
+                desired_course: this.querySelector('[name="desired_course"]').value,
+                education: this.querySelector('[name="education"]').value,
+                formType: 'admission'
+            };
+            
+            const messageDiv = document.getElementById('admissionMessage');
+            
+            try {
+                const response = await fetch('/api/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    messageDiv.style.backgroundColor = '#d4edda';
+                    messageDiv.style.color = '#155724';
+                    messageDiv.style.border = '1px solid #c3e6cb';
+                    messageDiv.innerHTML = '✓ ' + result.message + ' We will contact you soon!';
+                    messageDiv.style.display = 'block';
+                    this.reset();
+                    setTimeout(() => { messageDiv.style.display = 'none'; }, 6000);
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (error) {
+                messageDiv.style.backgroundColor = '#f8d7da';
+                messageDiv.style.color = '#721c24';
+                messageDiv.style.border = '1px solid #f5c6cb';
+                messageDiv.innerHTML = '✗ Application Error: ' + error.message;
+                messageDiv.style.display = 'block';
+                setTimeout(() => { messageDiv.style.display = 'none'; }, 6000);
+            }
+        });
+    });
+    </script>
+    
+<!-------- footer ---------->
+
+<section class="footer">
+        <h4>About Us</h4>
+        <p>MSS University offers a supportive learning environment with experienced faculty and excellent facilities.<br></p>
+        <div class="icons">
+            <a href="https://www.facebook.com/share/1C48xE6mC7/?mibextid=wwXIfr"><i class="fa fa-facebook"></i></a>
+             <a href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=k6qge66"><i class="fa fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/sabir-mateen-7489b33b3?utm_source=share_via&utm_content=profile&utm_medium=member_android"><i class="fa fa-linkedin"></i></a>
+            
+        </div>
+        <p><i class="fa fa-heart-o"></i> </p>
+</section>    
+  
+  
+<!----JavaScript for toggle menu---->
+<script>
+    var navLinks = document.getElementById("navLinks");
+
+    function showMenu() {
+        navLinks.style.right = "0";
+    }
+
+    function hideMenu() {
+        navLinks.style.right = "-200px";
+    }
+</script>  
+    
+</body>
+</html>    

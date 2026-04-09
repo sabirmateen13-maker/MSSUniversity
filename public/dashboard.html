@@ -303,7 +303,7 @@
                     <p id="profileEmail" style="font-size: 12px; color: #aaa; margin-top: -15px;">student@example.com</p>
                     <div class="profile-stats">
                         <div class="stat-item">
-                            <h4>0</h4>
+                            <h4 id="enrollmentCount">0</h4>
                             <span>Enrolled</span>
                         </div>
                         <div class="stat-item">
@@ -313,6 +313,15 @@
                     </div>
                 </div>
 
+                <!-- Enrolled Courses -->
+                <div class="info-panel" id="enrolledCoursesPanel" style="display: none;">
+                    <div class="panel-header">
+                        <h3>My Courses</h3>
+                        <i class="fa fa-book"></i>
+                    </div>
+                    <div id="enrolledCoursesList"></div>
+                </div>
+
                 <!-- Campus information -->
                 <div class="info-panel">
                     <div class="panel-header">
@@ -320,26 +329,8 @@
                         <i class="fa fa-bullhorn"></i>
                     </div>
                     
-                    <div class="campus-news">
-                        <div class="news-date">
-                            <span>15</span>
-                            <small>AUG</small>
-                        </div>
-                        <div class="news-content">
-                            <h4>Fall 2026 Admissions Open</h4>
-                            <p>Applications for all undergraduate and postgraduate programs are now open.</p>
-                        </div>
-                    </div>
-
-                    <div class="campus-news">
-                        <div class="news-date">
-                            <span>02</span>
-                            <small>SEP</small>
-                        </div>
-                        <div class="news-content">
-                            <h4>New Tech Lab Inauguration</h4>
-                            <p>Join us for the opening of our state-of-the-art AI & Robotics laboratory.</p>
-                        </div>
+                    <div id="campusUpdatesList">
+                        <div style="text-align:center; padding: 20px; color: #777;">Loading updates...</div>
                     </div>
                 </div>
 
@@ -387,6 +378,63 @@
                     document.getElementById('profileName').textContent = user.name;
                     document.getElementById('profileRole').textContent = (user.role.charAt(0).toUpperCase() + user.role.slice(1)) + " Account";
                     document.getElementById('profileEmail').textContent = user.email;
+
+                    // Fetch Enrollments
+                    try {
+                        const enrollRes = await fetch('/api/user/enrollments');
+                        const enrollData = await enrollRes.json();
+                        if (enrollRes.ok && enrollData.success) {
+                            const enrollments = enrollData.enrollments;
+                            document.getElementById('enrollmentCount').textContent = enrollments.length;
+                            
+                            if (enrollments.length > 0) {
+                                document.getElementById('enrolledCoursesPanel').style.display = 'block';
+                                const listContainer = document.getElementById('enrolledCoursesList');
+                                listContainer.innerHTML = enrollments.map(e => `
+                                    <div class="campus-news" style="border-left: 4px solid #f44336;">
+                                        <div class="news-content" style="padding-left: 10px;">
+                                            <h4>${e.courseName}</h4>
+                                            <p style="font-size: 12px; color: #888;">Enrolled: ${new Date(e.enrolledAt).toLocaleDateString()}</p>
+                                        </div>
+                                    </div>
+                                `).join('');
+                            }
+                        }
+                    } catch (e) {
+                         console.error("Failed to load enrollments", e);
+                    }
+
+                    // Fetch Announcements
+                    try {
+                        const annRes = await fetch('/api/announcements');
+                        const annData = await annRes.json();
+                        const updatesList = document.getElementById('campusUpdatesList');
+                        
+                        if (annRes.ok && annData.success && annData.announcements.length > 0) {
+                            updatesList.innerHTML = annData.announcements.map(ann => {
+                                const d = new Date(ann.postedAt);
+                                const day = d.getDate().toString().padStart(2, '0');
+                                const month = d.toLocaleString('default', { month: 'short' }).toUpperCase();
+                                return `
+                                    <div class="campus-news">
+                                        <div class="news-date">
+                                            <span>${day}</span>
+                                            <small>${month}</small>
+                                        </div>
+                                        <div class="news-content">
+                                            <h4>${ann.title}</h4>
+                                            <p>${ann.content}</p>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('');
+                        } else {
+                            updatesList.innerHTML = '<div style="text-align:center; padding: 20px; color: #777;">No new updates at this time.</div>';
+                        }
+                    } catch (e) {
+                        console.error("Failed to load announcements", e);
+                    }
+
                 } else {
                     // Redirect to login if not authenticated
                     window.location.href = 'login.html';
